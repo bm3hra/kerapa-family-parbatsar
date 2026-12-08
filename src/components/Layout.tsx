@@ -33,6 +33,7 @@ const BASE_ARCHIVE_GROUPS: NavGroup[] = [
       { to: '/history', labelEn: 'Family History', labelHi: 'परिवार का इतिहास' },
       { to: '/parbatsar', labelEn: 'Ancestral Parbatsar', labelHi: 'हमारा परबतसर' },
       { to: '/map', labelEn: 'Residence Map', labelHi: 'निवास मानचित्र' },
+      { to: '/sitemap', labelEn: 'Archive Sitemap', labelHi: 'वेबसाइट मानचित्र' },
     ],
   },
   {
@@ -96,29 +97,43 @@ export function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#191614]">
-      {/* Top Bar Contract: Single row, strictly 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E2D9C8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element Brand Wordmark */}
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#111827]">
+      {/* Imperial Royal Blue Header: Single row, strictly 3 zones separated by gap-8 */}
+      <header
+        className="sticky top-0 z-40 text-white border-b border-[#4169E1]/40 shadow-md"
+        style={{
+          background: 'linear-gradient(90deg, #09186B 0%, #14329E 52%, #1D44B8 100%)',
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-8">
+          {/* Zone 1: Official Crest Logo + Brand Wordmark */}
           <Link
             to="/"
             onClick={closeMenus}
-            className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#6E182B] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-3 font-serif text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-[#EBD183] transition-colors whitespace-nowrap shrink-0"
           >
-            {t('Kerapa Family', 'केरापा परिवार')}
+            <img
+              src={HERITAGE_ASSETS.FAMILY_CREST}
+              alt={t('Kerapa Family – Parbatsar Logo', 'केरापा परिवार – परबतसर लोगो')}
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#E1B941]/90 shadow-sm bg-white shrink-0"
+            />
+            <span>{t('Kerapa Family', 'केरापा परिवार')}</span>
           </Link>
 
           {/* Zone 2: 5 concise single-line navigation links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5C554E]">
+          <nav
+            aria-label={t('Primary navigation', 'मुख्य नेविगेशन')}
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/90"
+          >
             <NavLink
               to="/tree"
               onClick={closeMenus}
               className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+                `whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors duration-150 ${
                   isActive
-                    ? 'border-[#6E182B] text-[#6E182B]'
-                    : 'border-transparent hover:text-[#191614]'
+                    ? 'border-[#E1B941] text-[#EBD183] font-semibold'
+                    : 'border-transparent hover:text-[#EBD183]'
                 }`
               }
             >
@@ -128,10 +143,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               to="/history"
               onClick={closeMenus}
               className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+                `whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors duration-150 ${
                   isActive
-                    ? 'border-[#6E182B] text-[#6E182B]'
-                    : 'border-transparent hover:text-[#191614]'
+                    ? 'border-[#E1B941] text-[#EBD183] font-semibold'
+                    : 'border-transparent hover:text-[#EBD183]'
                 }`
               }
             >
@@ -141,10 +156,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               to="/members"
               onClick={closeMenus}
               className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+                `whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors duration-150 ${
                   isActive
-                    ? 'border-[#6E182B] text-[#6E182B]'
-                    : 'border-transparent hover:text-[#191614]'
+                    ? 'border-[#E1B941] text-[#EBD183] font-semibold'
+                    : 'border-transparent hover:text-[#EBD183]'
                 }`
               }
             >
@@ -154,10 +169,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               to="/parbatsar"
               onClick={closeMenus}
               className={({ isActive }) =>
-                `whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+                `whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors duration-150 ${
                   isActive
-                    ? 'border-[#6E182B] text-[#6E182B]'
-                    : 'border-transparent hover:text-[#191614]'
+                    ? 'border-[#E1B941] text-[#EBD183] font-semibold'
+                    : 'border-transparent hover:text-[#EBD183]'
                 }`
               }
             >
@@ -166,10 +181,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setDirectoryOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors duration-150 cursor-pointer ${
                 directoryOpen
-                  ? 'border-[#A67C2E] text-[#6E182B]'
-                  : 'border-transparent hover:text-[#191614]'
+                  ? 'border-[#E1B941] text-[#EBD183] font-semibold'
+                  : 'border-transparent hover:text-[#EBD183]'
               }`}
               aria-expanded={directoryOpen}
             >
@@ -194,7 +209,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   signInWithGoogle();
                 }
               }}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#6E182B] text-white text-xs md:text-sm font-medium rounded-lg hover:bg-[#4F0F1E] transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex btn-royal-gold btn-royal-sm"
             >
               {user ? (
                 <>
@@ -212,17 +227,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-[#E2D9C8] text-[#191614] hover:bg-[#F2ECE1] transition-colors"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-[#839DEB]/50 bg-[#0D1E70]/60 text-white hover:border-[#EBD183] hover:text-[#EBD183] transition-colors"
               aria-label={t('Open navigation menu', 'मेनू खोलें')}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Desktop Archive Index Mega-Drawer (All Built-in + Custom Pages) */}
+        {/* Desktop Archive Index Mega-Drawer */}
         {directoryOpen && (
-          <div className="hidden lg:block border-t border-[#E2D9C8] bg-[#FAF7F2] shadow-lg">
+          <div className="hidden lg:block border-t border-[#D6DFEE] bg-white text-[#111827] shadow-xl">
             <div
               className={`max-w-7xl mx-auto px-8 py-8 grid gap-10 ${
                 archiveGroups.length > 3 ? 'grid-cols-4' : 'grid-cols-3'
@@ -230,19 +246,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               {archiveGroups.map((group) => (
                 <div key={group.headingEn}>
-                  <p className="text-xs uppercase tracking-[0.16em] text-[#A67C2E] font-semibold mb-4">
+                  <p className="text-xs uppercase tracking-[0.16em] text-[#B8921D] font-semibold mb-4 pb-2 border-b border-[#D6DFEE]">
                     {t(group.headingEn, group.headingHi)}
                   </p>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-2">
                     {group.links.map((item) => (
                       <li key={item.to}>
                         <Link
                           to={item.to}
                           onClick={closeMenus}
-                          className={`text-sm transition-colors ${
+                          className={`block py-1 text-sm transition-colors ${
                             location.pathname === item.to
-                              ? 'text-[#6E182B] font-semibold'
-                              : 'text-[#44403C] hover:text-[#6E182B]'
+                              ? 'text-[#1D44B8] font-semibold'
+                              : 'text-[#374151] hover:text-[#1D44B8]'
                           }`}
                         >
                           {t(item.labelEn, item.labelHi)}
@@ -258,14 +274,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Full Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E2D9C8] bg-[#FAF7F2] max-h-[82vh] overflow-y-auto px-4 sm:px-6 py-6 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2D9C8]">
+          <div className="lg:hidden border-t border-[#D6DFEE] bg-[#F8FAFC] text-[#111827] max-h-[82vh] overflow-y-auto px-4 sm:px-6 py-6 space-y-6 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D6DFEE]">
               <button
                 type="button"
                 onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-                className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg bg-[#F2ECE1] text-sm font-medium text-[#6E182B]"
+                className="btn-royal-secondary btn-royal-sm"
               >
-                <Globe className="w-4 h-4" />
+                <Globe className="w-4 h-4 text-[#1D44B8]" />
                 <span>{language === 'en' ? 'हिन्दी में देखें' : 'Switch to English'}</span>
               </button>
               {user ? (
@@ -275,9 +291,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     closeMenus();
                     navigate('/admin');
                   }}
-                  className="min-h-[44px] px-4 py-2 bg-[#6E182B] text-white text-xs font-medium rounded-lg"
+                  className="btn-royal btn-royal-sm"
                 >
-                  {isAdmin ? t('Admin Panel', 'एडमिन पैनल') : t('Member Portal', 'सदस्य पोर्टल')}
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>{isAdmin ? t('Admin Panel', 'एडमिन पैनल') : t('Member Portal', 'सदस्य पोर्टल')}</span>
                 </button>
               ) : (
                 <button
@@ -286,16 +303,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     closeMenus();
                     signInWithGoogle();
                   }}
-                  className="min-h-[44px] px-4 py-2 bg-[#6E182B] text-white text-xs font-medium rounded-lg"
+                  className="btn-royal btn-royal-sm"
                 >
-                  {t('Family Sign In', 'परिवार लॉगिन')}
+                  <LogIn className="w-4 h-4" />
+                  <span>{t('Family Sign In', 'परिवार लॉगिन')}</span>
                 </button>
               )}
             </div>
 
             {archiveGroups.map((group) => (
               <div key={group.headingEn}>
-                <p className="text-xs uppercase tracking-[0.16em] text-[#A67C2E] font-semibold mb-2">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#B8921D] font-semibold mb-2">
                   {t(group.headingEn, group.headingHi)}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -304,10 +322,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       key={item.to}
                       to={item.to}
                       onClick={closeMenus}
-                      className={`min-h-[44px] flex items-center px-3 rounded-lg text-sm ${
+                      className={`min-h-[44px] flex items-center px-3.5 rounded-lg text-sm transition-colors ${
                         location.pathname === item.to
-                          ? 'bg-[#6E182B]/10 text-[#6E182B] font-semibold'
-                          : 'text-[#44403C] hover:bg-[#F2ECE1]'
+                          ? 'bg-[#1D44B8]/10 text-[#1D44B8] font-semibold'
+                          : 'text-[#374151] hover:bg-[#EEF2FA]'
                       }`}
                     >
                       {t(item.labelEn, item.labelHi)}
@@ -320,15 +338,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      {/* Non-sticky Utility Strip: Preserves <15% mobile sticky cap while keeping bilingual switch 1 click away */}
-      <div className="border-b border-[#E2D9C8] bg-[#F2ECE1]/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#5C554E]">
+      {/* Non-sticky Royal Blue Utility Strip: Matches user's uploaded Royal Blue header request */}
+      <div
+        className="border-b border-[#E1B941]/45 text-white"
+        style={{
+          background: 'linear-gradient(90deg, #071357 0%, #132C94 50%, #1D44B8 100%)',
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="font-semibold text-[#6E182B] whitespace-nowrap">
-              {t('Ward No. 19, Parbatsar · Didwana-Kuchaman (Nagaur), Raj.', 'वार्ड नं. 19, परबतसर · डीडवाना-कुचामन (नागौर), राज.')}
+            <span className="font-semibold text-[#EBD183]">
+              {t(
+                'Near Petrol Pump, Ward No. 19 · Tehsil Parbatsar, District: Didwana-Kuchaman (Nagaur), Raj.',
+                'पेट्रोल पंप के पास, वार्ड नं. 19 · तहसील परबतसर, जिला: डीडवाना-कुचामन (नागौर), राज.',
+              )}
             </span>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline truncate">
+            <span aria-hidden="true" className="hidden sm:inline text-[#839DEB]">·</span>
+            <span className="hidden sm:inline truncate text-white/90">
               {usingDemoFallback
                 ? t(
                     'Verified Kerapa Lineage Active · Sign in as Admin to sync to Cloud Firestore',
@@ -342,12 +368,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3 shrink-0 ml-auto">
-            <div className="inline-flex items-center p-0.5 bg-[#E6DDD0] rounded-md">
+            <div className="inline-flex items-center p-0.5 bg-[#09186B]/80 rounded-lg border border-[#839DEB]/40">
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
-                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors ${
-                  language === 'en' ? 'bg-white text-[#191614] shadow-xs' : 'text-[#5C554E] hover:text-[#191614]'
+                className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-150 cursor-pointer ${
+                  language === 'en'
+                    ? 'bg-[#E1B941] text-[#0D1E70] shadow-xs'
+                    : 'text-white/90 hover:text-[#EBD183]'
                 }`}
               >
                 English
@@ -355,8 +383,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setLanguage('hi')}
-                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors ${
-                  language === 'hi' ? 'bg-white text-[#191614] shadow-xs' : 'text-[#5C554E] hover:text-[#191614]'
+                className={`px-3 py-1 text-xs font-semibold rounded-md transition-all duration-150 cursor-pointer ${
+                  language === 'hi'
+                    ? 'bg-[#E1B941] text-[#0D1E70] shadow-xs'
+                    : 'text-white/90 hover:text-[#EBD183]'
                 }`}
               >
                 हिन्दी
@@ -367,7 +397,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={signOutUser}
-                className="inline-flex items-center gap-1 text-xs text-[#5C554E] hover:text-[#6E182B] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 hover:text-[#EBD183] transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>{t('Sign Out', 'लॉगआउट')}</span>
@@ -380,40 +410,40 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Heritage Footer */}
-      <footer className="border-t border-[#E2D9C8] bg-[#F2ECE1] text-[#191614] mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-4 space-y-4">
-            <div className="flex items-center gap-3.5">
+      {/* Heritage Museum Footer */}
+      <footer className="border-t border-[#D6DFEE] bg-[#EEF2FA] text-[#111827] mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+          <div className="md:col-span-4 space-y-5">
+            <div className="flex items-center gap-4">
               <img
                 src={HERITAGE_ASSETS.FAMILY_CREST}
                 alt={t('Kerapa Family Crest', 'केरापा परिवार प्रतीक चिह्न')}
                 referrerPolicy="no-referrer"
-                className="w-12 h-12 rounded-lg object-cover border border-[#D8CBB0]"
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#E1B941]/85 shadow-sm bg-white shrink-0"
               />
               <div>
-                <p className="font-serif text-xl font-bold text-[#6E182B]">
+                <p className="font-serif text-xl font-bold text-[#1D44B8] leading-tight">
                   {t('Kerapa Family – Parbatsar', 'केरापा परिवार – परबतसर')}
                 </p>
-                <p className="text-xs text-[#5C554E]">
+                <p className="text-xs text-[#4B5563] mt-0.5">
                   {t('Our Roots, Our Identity, Our Legacy', 'हमारी जड़ें, हमारी पहचान, हमारी विरासत')}
                 </p>
               </div>
             </div>
-            <p className="text-sm text-[#5C554E] leading-relaxed">
+            <p className="text-sm text-[#4B5563] leading-relaxed">
               {t(
                 'A permanent digital family archive preserving verified Vanshavali, ancestral history, customs, and memories across generations.',
                 'भावी पीढ़ियों के लिए केरापा परिवार की सत्यापित वंशावली, इतिहास, संस्कार और स्मृतियों का स्थायी डिजिटल संग्रह।',
               )}
             </p>
-            <div className="pt-2 border-t border-[#E2D9C8] text-xs text-[#44403C] space-y-0.5">
-              <p className="font-semibold text-[#6E182B]">
-                {t('Family Residence · पारिवारिक निवास', 'पारिवारिक निवास')}
+            <div className="pt-3 border-t border-[#D6DFEE] text-xs text-[#374151] space-y-1">
+              <p className="font-semibold text-[#1D44B8] uppercase tracking-[0.12em]">
+                {t('Ancestral Residence', 'पारिवारिक निवास')}
               </p>
-              <p>
+              <p className="leading-relaxed">
                 {t(
-                  'Near Petrol Pump, Ward No. 19, Tehsil: Parbatsar, District: Didwana-Kuchaman (Nagaur), Rajasthan',
-                  'निवास: पेट्रोल पंप के पास, वार्ड नंबर 19, तहसील: परबतसर, जिला: डीडवाना-कुचामन (नागौर), राजस्थान',
+                  'Near Petrol Pump, Ward No. 19 · Tehsil Parbatsar, District: Didwana-Kuchaman (Nagaur), Raj.',
+                  'पेट्रोल पंप के पास, वार्ड नं. 19 · तहसील परबतसर, जिला: डीडवाना-कुचामन (नागौर), राज.',
                 )}
               </p>
             </div>
@@ -426,15 +456,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
           >
             {archiveGroups.map((group) => (
               <div key={group.headingEn}>
-                <p className="text-xs uppercase tracking-[0.15em] text-[#6E182B] font-semibold mb-3">
+                <p className="text-xs uppercase tracking-[0.15em] text-[#1D44B8] font-semibold mb-3.5 pb-2 border-b border-[#D6DFEE]">
                   {t(group.headingEn, group.headingHi)}
                 </p>
-                <ul className="space-y-2 text-sm text-[#5C554E]">
+                <ul className="space-y-2 text-sm text-[#4B5563]">
                   {group.links.map((item) => (
                     <li key={item.to}>
                       <Link
                         to={item.to}
-                        className="hover:text-[#6E182B] transition-colors inline-block py-0.5"
+                        className="hover:text-[#1D44B8] transition-colors inline-block py-0.5"
                       >
                         {t(item.labelEn, item.labelHi)}
                       </Link>
@@ -446,14 +476,35 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="border-t border-[#E2D9C8] py-5 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5C554E]">
+        <div className="border-t border-[#D6DFEE] bg-[#0D1E70] text-white/90 py-5 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <span>
-              © {new Date().getFullYear()} {t('Kerapa Family Digital Heritage Archive · Parbatsar, Rajasthan', 'केरापा परिवार डिजिटल विरासत अभिलेखागार · परबतसर, राजस्थान')}
+              © {new Date().getFullYear()}{' '}
+              {t(
+                'Kerapa Family Digital Heritage Archive · Parbatsar, Rajasthan',
+                'केरापा परिवार डिजिटल विरासत अभिलेखागार · परबतसर, राजस्थान',
+              )}
             </span>
-            <span>
-              {t('Privacy-First · Consent-Based Media · Admin Verified', 'गोपनीयता सुरक्षित · सहमति आधारित मीडिया · एडमिन सत्यापित')}
-            </span>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link to="/sitemap" className="font-semibold text-[#EBD183] hover:underline">
+                {t('Sitemap', 'साइटमैप')}
+              </Link>
+              <a
+                href="/sitemap.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-[#EBD183] transition-colors"
+              >
+                XML
+              </a>
+              <span aria-hidden="true" className="text-[#839DEB]">·</span>
+              <span className="text-white/80">
+                {t(
+                  'Privacy-First · Consent-Based Media · Admin Verified',
+                  'गोपनीयता सुरक्षित · सहमति आधारित मीडिया · एडमिन सत्यापित',
+                )}
+              </span>
+            </div>
           </div>
         </div>
       </footer>

@@ -152,15 +152,15 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleSaveEvent}
-          className="lg:col-span-5 bg-white border border-[#E2D9C8] rounded-xl p-6 space-y-3.5 h-fit"
+          className="lg:col-span-5 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3.5 h-fit"
         >
-          <div className="flex items-center justify-between border-b border-[#E2D9C8] pb-3">
-            <h2 className="font-serif text-xl font-bold text-[#191614] inline-flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-[#6E182B]" />
+          <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+            <h2 className="font-serif text-xl font-bold text-[#111827] inline-flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-[#1D44B8]" />
               <span>{eId ? t('Edit Family Event', 'कार्यक्रम संपादित करें') : t('Add Family Event', 'नया कार्यक्रम जोड़ें')}</span>
             </h2>
             {eId && (
-              <button type="button" onClick={resetEvent} className="text-xs text-[#6E182B] underline">
+              <button type="button" onClick={resetEvent} className="text-xs text-[#1D44B8] underline">
                 {t('+ New', '+ नया')}
               </button>
             )}
@@ -168,7 +168,7 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
           <select
             value={eCategory}
             onChange={(e) => setECategory(e.target.value as EventCategory)}
-            className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           >
             {EVENT_CATEGORIES.map((c) => (
               <option key={c.key} value={c.key}>
@@ -181,13 +181,13 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
             value={eTitle}
             onChange={(e) => setETitle(e.target.value)}
             placeholder={t('Event Title (English) *', 'कार्यक्रम शीर्षक (अंग्रेज़ी) *')}
-            className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <input
             value={eTitleHi}
             onChange={(e) => setETitleHi(e.target.value)}
             placeholder={t('Event Title (Hindi)', 'कार्यक्रम शीर्षक (हिन्दी)')}
-            className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
@@ -195,13 +195,13 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
               value={eDate}
               onChange={(e) => setEDate(e.target.value)}
               placeholder={t('Date (e.g. 2026-11-12) *', 'तिथि *')}
-              className="px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+              className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
             />
             <input
               value={eLocation}
               onChange={(e) => setELocation(e.target.value)}
               placeholder={t('Location / City', 'स्थान / शहर')}
-              className="px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+              className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
             />
           </div>
           <textarea
@@ -209,19 +209,19 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
             value={eDesc}
             onChange={(e) => setEDesc(e.target.value)}
             placeholder={t('Event Details (English)', 'विवरण (अंग्रेज़ी)')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <textarea
             rows={2}
             value={eDescHi}
             onChange={(e) => setEDescHi(e.target.value)}
             placeholder={t('Event Details (Hindi)', 'विवरण (हिन्दी)')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <select
             value={eVisibility}
             onChange={(e) => setEVisibility(e.target.value as 'public' | 'family')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           >
             <option value="public">{t('Public Announcement', 'सार्वजनिक सूचना')}</option>
             <option value="family">{t('Family Members Only', 'केवल परिवार सदस्य')}</option>
@@ -229,32 +229,32 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
           <button
             type="submit"
             disabled={busy}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#6E182B] text-white text-sm font-medium rounded-lg hover:bg-[#4F0F1E]"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70]"
           >
             <Plus className="w-4 h-4" />
             <span>{eId ? t('Update Event', 'अद्यतन करें') : t('Publish Event', 'कार्यक्रम प्रकाशित करें')}</span>
           </button>
         </form>
 
-        <div className="lg:col-span-7 bg-white border border-[#E2D9C8] rounded-xl p-6 space-y-3">
-          <h3 className="font-serif text-xl font-bold text-[#191614]">
+        <div className="lg:col-span-7 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3">
+          <h3 className="font-serif text-xl font-bold text-[#111827]">
             {t(`Published Events (${events.length})`, `पारिवारिक कार्यक्रम (${events.length})`)}
           </h3>
-          <div className="divide-y divide-[#E2D9C8] max-h-[380px] overflow-y-auto">
+          <div className="divide-y divide-[#D6DFEE] max-h-[380px] overflow-y-auto">
             {events.map((ev) => (
               <div key={ev.id} className="py-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs text-[#A67C2E] uppercase font-semibold">
+                  <p className="text-xs text-[#B8921D] uppercase font-semibold">
                     {ev.category} · {ev.eventDate}
                   </p>
-                  <p className="font-medium text-sm text-[#191614] truncate">{t(ev.title, ev.titleHi)}</p>
-                  {ev.location && <p className="text-xs text-[#5C554E]">{ev.location}</p>}
+                  <p className="font-medium text-sm text-[#111827] truncate">{t(ev.title, ev.titleHi)}</p>
+                  {ev.location && <p className="text-xs text-[#4B5563]">{ev.location}</p>}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => loadEvent(ev)}
-                    className="p-1.5 rounded border border-[#D8CBB0] hover:bg-[#F2ECE1]"
+                    className="p-1.5 rounded border border-[#C9D4EA] hover:bg-[#EEF2FA]"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                   </button>
@@ -281,15 +281,15 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleSaveTribute}
-          className="lg:col-span-5 bg-white border border-[#E2D9C8] rounded-xl p-6 space-y-3.5 h-fit"
+          className="lg:col-span-5 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3.5 h-fit"
         >
-          <div className="flex items-center justify-between border-b border-[#E2D9C8] pb-3">
-            <h2 className="font-serif text-xl font-bold text-[#191614] inline-flex items-center gap-2">
-              <Heart className="w-5 h-5 text-[#6E182B]" />
+          <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+            <h2 className="font-serif text-xl font-bold text-[#111827] inline-flex items-center gap-2">
+              <Heart className="w-5 h-5 text-[#1D44B8]" />
               <span>{trId ? t('Edit Tribute', 'श्रद्धांजलि संपादित करें') : t('Add Memory / Tribute', 'नई श्रद्धांजलि जोड़ें')}</span>
             </h2>
             {trId && (
-              <button type="button" onClick={resetTribute} className="text-xs text-[#6E182B] underline">
+              <button type="button" onClick={resetTribute} className="text-xs text-[#1D44B8] underline">
                 {t('+ New', '+ नया')}
               </button>
             )}
@@ -299,34 +299,34 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
             value={trHonoree}
             onChange={(e) => setTrHonoree(e.target.value)}
             placeholder={t('Elder / Honoree Name (English) *', 'सम्मानित पूर्वज का नाम (अंग्रेज़ी) *')}
-            className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <input
             value={trHonoreeHi}
             onChange={(e) => setTrHonoreeHi(e.target.value)}
             placeholder={t('Elder / Honoree Name (Hindi)', 'नाम (हिन्दी)')}
-            className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
               value={trYears}
               onChange={(e) => setTrYears(e.target.value)}
               placeholder={t('Years (e.g. In Loving Memory)', 'स्मृति अवधि')}
-              className="px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+              className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
             />
             <input
               required
               value={trAuthor}
               onChange={(e) => setTrAuthor(e.target.value)}
               placeholder={t('Author Name *', 'लेखक का नाम *')}
-              className="px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+              className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
             />
           </div>
           <input
             value={trRelation}
             onChange={(e) => setTrRelation(e.target.value)}
             placeholder={t('Relationship (e.g. Grandson, Kerapa Parivar)', 'संबंध')}
-            className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <textarea
             required
@@ -334,42 +334,42 @@ export function AdminCommunityManager({ onStatus }: AdminCommunityManagerProps) 
             value={trMsg}
             onChange={(e) => setTrMsg(e.target.value)}
             placeholder={t('Remembrance Message (English) *', 'श्रद्धांजलि संदेश (अंग्रेज़ी) *')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <textarea
             rows={3}
             value={trMsgHi}
             onChange={(e) => setTrMsgHi(e.target.value)}
             placeholder={t('Remembrance Message (Hindi)', 'श्रद्धांजलि संदेश (हिन्दी)')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <button
             type="submit"
             disabled={busy}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#6E182B] text-white text-sm font-medium rounded-lg hover:bg-[#4F0F1E]"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70]"
           >
             <Plus className="w-4 h-4" />
             <span>{trId ? t('Update Tribute', 'अद्यतन करें') : t('Publish Tribute', 'श्रद्धांजलि प्रकाशित करें')}</span>
           </button>
         </form>
 
-        <div className="lg:col-span-7 bg-white border border-[#E2D9C8] rounded-xl p-6 space-y-3">
-          <h3 className="font-serif text-xl font-bold text-[#191614]">
+        <div className="lg:col-span-7 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3">
+          <h3 className="font-serif text-xl font-bold text-[#111827]">
             {t(`Published Tributes (${tributes.length})`, `प्रकाशित श्रद्धांजलियां (${tributes.length})`)}
           </h3>
-          <div className="divide-y divide-[#E2D9C8] max-h-[380px] overflow-y-auto">
+          <div className="divide-y divide-[#D6DFEE] max-h-[380px] overflow-y-auto">
             {tributes.map((tr) => (
               <div key={tr.id} className="py-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-medium text-sm text-[#191614]">{t(tr.honoreeName, tr.honoreeNameHi)}</p>
-                  <p className="text-xs text-[#5C554E] line-clamp-2">{t(tr.message, tr.messageHi || tr.message)}</p>
-                  <p className="text-[11px] text-[#A67C2E] mt-0.5">— {tr.authorName}</p>
+                  <p className="font-medium text-sm text-[#111827]">{t(tr.honoreeName, tr.honoreeNameHi)}</p>
+                  <p className="text-xs text-[#4B5563] line-clamp-2">{t(tr.message, tr.messageHi || tr.message)}</p>
+                  <p className="text-[11px] text-[#B8921D] mt-0.5">— {tr.authorName}</p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => loadTribute(tr)}
-                    className="p-1.5 rounded border border-[#D8CBB0] hover:bg-[#F2ECE1]"
+                    className="p-1.5 rounded border border-[#C9D4EA] hover:bg-[#EEF2FA]"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                   </button>

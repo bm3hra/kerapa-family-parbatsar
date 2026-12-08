@@ -3,42 +3,157 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kerapa Family – Parbatsar | Digital Family Heritage &amp; Vanshavali</title>
+    <script>
+      (function () {
+        var isExt = function (s) {
+          return typeof s === 'string' && /^(chrome-extension|moz-extension|safari-web-extension):\/\//.test(s);
+        };
+        var isExtStack = function (err) {
+          return Boolean(err && typeof err.stack === 'string' && /(chrome-extension|moz-extension|safari-web-extension):\/\//.test(err.stack));
+        };
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (isExt(e.filename) || isExtStack(e.error)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            if (isExtStack(e.reason)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>Kerapa Family – Parbatsar | Digital Heritage &amp; Vanshavali</title>
     <meta
       name="description"
-      content="Preserving the roots, multi-generation Vanshavali, family history, gotra traditions, and living network of the Kerapa Family of Parbatsar (Didwana-Kuchaman / Nagaur), Rajasthan."
+      content="Explore the verified multi-generation Vanshavali, family history, gotra traditions, and ancestral Parbatsar heritage archive of the Kerapa Family, Rajasthan."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kerapa Family – Parbatsar | Digital Family Heritage &amp; Vanshavali" />
     <meta
-      property="og:description"
-      content="Explore the multi-generation family tree, ancestral Parbatsar (Didwana-Kuchaman / Nagaur) roots, gotra traditions, and heritage archive of Kerapa Family."
+      name="keywords"
+      content="Kerapa Family, Parbatsar, Vanshavali, Family Tree, केरापा परिवार, परबतसर, वंशावली, Nagaur, Didwana-Kuchaman, Rajasthan Family Heritage, Shri Nunda Ram ji Kerapa"
+    />
+    <meta name="author" content="Kerapa Family Heritage Archive – Parbatsar" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1D44B8" />
+    <link
+      rel="canonical"
+      href="https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/"
+    />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Kerapa_Family_Heritage_Crest_c63b765d.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/Kerapa_Family_Heritage_Crest_c63b765d.png" />
+
+    <!-- OpenGraph / Social Share Cards -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/"
     />
     <meta property="og:site_name" content="Kerapa Family – Parbatsar" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta
+      property="og:title"
+      content="Kerapa Family – Parbatsar | Digital Heritage &amp; Vanshavali"
+    />
+    <meta
+      property="og:description"
+      content="Preserving the verified multi-generation Vanshavali, ancestral Parbatsar history, gotra traditions, and living family network of Kerapa Family, Rajasthan."
+    />
+    <meta
+      property="og:image"
+      content="https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/src/assets/images/hero_parbatsar_palace_1795059400455.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Traditional carved Marwar sandstone haveli courtyard representing Kerapa Family heritage in Parbatsar, Rajasthan"
+    />
+
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kerapa Family – Parbatsar | Digital Family Heritage" />
+    <meta
+      name="twitter:title"
+      content="Kerapa Family – Parbatsar | Digital Heritage &amp; Vanshavali"
+    />
     <meta
       name="twitter:description"
-      content="Our roots, our identity, our legacy — the digital family heritage archive of Kerapa Family, Parbatsar (Didwana-Kuchaman), Rajasthan."
+      content="Our roots, our identity, our legacy — the verified digital family heritage archive and Vanshavali of Kerapa Family, Parbatsar, Rajasthan."
     />
+    <meta
+      name="twitter:image"
+      content="https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/src/assets/images/hero_parbatsar_palace_1795059400455.jpg"
+    />
+
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Kerapa Family – Parbatsar",
-        "alternateName": "केरापा परिवार – परबतसर",
-        "description": "Digital family heritage archive, interactive multi-generation Vanshavali, and historical chronicle of the Kerapa Family from Parbatsar (Didwana-Kuchaman / Nagaur), Rajasthan, India.",
-        "inLanguage": ["en", "hi"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/#website",
+            "url": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/",
+            "name": "Kerapa Family – Parbatsar",
+            "alternateName": "केरापा परिवार – परबतसर",
+            "description": "Digital family heritage archive, interactive multi-generation Vanshavali, and historical chronicle of the Kerapa Family from Parbatsar (Didwana-Kuchaman / Nagaur), Rajasthan, India.",
+            "inLanguage": ["en-IN", "hi-IN"],
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/members?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/#organization",
+            "name": "Kerapa Family Heritage Archive – Parbatsar",
+            "alternateName": "केरापा परिवार विरासत अभिलेखागार – परबतसर",
+            "url": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/",
+            "logo": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/assets/aistudio/Kerapa_Family_Heritage_Crest_c63b765d.png",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Near Petrol Pump, Ward No. 19",
+              "addressLocality": "Parbatsar",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Place",
+            "@id": "https://ais-pre-ac7h5nh3mpvcgxcegmy27d-914254411119.asia-east1.run.app/#ancestral-place",
+            "name": "Kerapa Family Residence, Parbatsar",
+            "description": "Ancestral hometown and residence of the Kerapa Family in Ward No. 19, Tehsil Parbatsar, District Didwana-Kuchaman (Nagaur), Rajasthan.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Near Petrol Pump, Ward No. 19",
+              "addressLocality": "Parbatsar",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN"
+            }
+          }
+        ]
       }
     </script>
   </head>
-  <body class="bg-[#FBF8F3] text-[#1C1917] antialiased selection:bg-[#6B1D2F]/15 selection:text-[#6B1D2F]">
+  <body class="bg-[#F8FAFC] text-[#111827] antialiased selection:bg-[#4169E1]/15 selection:text-[#1D44B8]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

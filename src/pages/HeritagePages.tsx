@@ -21,10 +21,7 @@ export function AboutPage() {
         isVerified={data.isVerified}
         actions={
           isAdmin ? (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
-            >
+            <Link to="/admin" className="btn-royal btn-royal-sm">
               <Edit3 className="w-4 h-4" />
               <span>{t('Edit Section', 'संपादन करें')}</span>
             </Link>
@@ -32,22 +29,22 @@ export function AboutPage() {
         }
       />
 
-      <div className="max-w-5xl mx-auto px-6 py-12 space-y-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <p className="text-base md:text-lg text-[#1C1917] leading-relaxed">
+            <p className="text-base md:text-lg text-[#111827] leading-relaxed">
               {t(data.summary || '', data.summaryHi || '')}
             </p>
-            <div className="border-t border-[#E5DEC9] pt-6 space-y-5">
+            <div className="border-t border-[#D6DFEE] pt-6 space-y-5">
               {(data.entries || []).map((entry) => (
                 <div key={entry.id} className="space-y-1.5">
-                  <p className="text-xs uppercase tracking-[0.14em] text-[#B6862D] font-semibold">
+                  <p className="text-xs uppercase tracking-[0.14em] text-[#B8921D] font-semibold">
                     {entry.era}
                   </p>
-                  <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+                  <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                     {t(entry.title, entry.titleHi)}
                   </h2>
-                  <p className="text-sm md:text-base text-[#57534E] leading-relaxed">
+                  <p className="text-sm md:text-base text-[#4B5563] leading-relaxed">
                     {t(entry.body, entry.bodyHi)}
                   </p>
                 </div>
@@ -56,14 +53,14 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#D8CBB0]">
+            <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#C9D4EA]">
               <HeritageImage
                 src={HERITAGE_ASSETS.ARCHIVE_PORTRAIT}
                 alt={t('Kerapa Family Heritage Ledger', 'केरापा परिवार विरासत बही')}
                 fallbackTitle={t('Archival Ledger', 'पारिवारिक बही')}
               />
             </div>
-            <p className="text-xs italic font-serif text-[#57534E]">
+            <p className="text-xs italic font-serif text-[#4B5563]">
               {t(
                 'Fig. 1 — Representative heritage ledger preserving intergenerational lineage and Parbatsar records.',
                 'चित्र 1 — पीढ़ियों की वंशावली और परबतसर अभिलेखों का प्रतीक पारिवारिक दस्तावेज़।',
@@ -93,10 +90,7 @@ export function HistoryPage() {
         isVerified={data.isVerified}
         actions={
           isAdmin ? (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
-            >
+            <Link to="/admin" className="btn-royal btn-royal-sm">
               <Edit3 className="w-4 h-4" />
               <span>{t('Edit History Chapters', 'इतिहास संपादित करें')}</span>
             </Link>
@@ -104,10 +98,10 @@ export function HistoryPage() {
         }
       />
 
-      <div className="max-w-5xl mx-auto px-6 py-12 space-y-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         {!data.isVerified && (
           <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-5 flex items-start gap-3 text-sm text-[#78350F]">
-            <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5 text-[#B6862D]" />
+            <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5 text-[#B8921D]" />
             <p className="leading-relaxed">
               {t(
                 'Historical Integrity Notice: Entries marked as placeholders have not been fabricated. Administrators can update each chapter below once elders verify dates, documents, and ancestral events.',
@@ -119,7 +113,7 @@ export function HistoryPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8 space-y-8">
-            <p className="text-base md:text-lg text-[#1C1917] leading-relaxed border-b border-[#E5DEC9] pb-6">
+            <p className="text-base md:text-lg text-[#111827] leading-relaxed border-b border-[#D6DFEE] pb-6">
               {t(data.summary || '', data.summaryHi || '')}
             </p>
 
@@ -127,10 +121,10 @@ export function HistoryPage() {
               {(data.entries || []).map((entry) => (
                 <article
                   key={entry.id}
-                  className="bg-white border border-[#E5DEC9] rounded-xl p-6 md:p-8 space-y-3"
+                  className="bg-white border border-[#D6DFEE] rounded-xl p-6 md:p-8 space-y-3"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
-                    <span className="uppercase tracking-[0.14em] text-[#B6862D] font-semibold">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563]">
+                    <span className="uppercase tracking-[0.14em] text-[#B8921D] font-semibold">
                       {entry.era}
                     </span>
                     <span className={entry.verified ? 'text-[#1B4332] font-medium' : 'text-[#854D0E]'}>
@@ -139,7 +133,7 @@ export function HistoryPage() {
                         : t('Editable Placeholder', 'संपादन योग्य प्रारूप')}
                     </span>
                   </div>
-                  <h2 className="font-serif text-2xl md:text-3xl font-semibold text-[#1C1917]">
+                  <h2 className="font-serif text-2xl md:text-3xl font-semibold text-[#111827]">
                     {t(entry.title, entry.titleHi)}
                   </h2>
                   <p className="text-base text-[#44403C] leading-relaxed">
@@ -151,7 +145,7 @@ export function HistoryPage() {
           </div>
 
           <aside className="lg:col-span-4 space-y-6">
-            <div className="bg-white border border-[#E5DEC9] rounded-xl overflow-hidden">
+            <div className="bg-white border border-[#D6DFEE] rounded-xl overflow-hidden">
               <div className="aspect-[4/3]">
                 <HeritageImage
                   src={HERITAGE_ASSETS.ARCHIVE_PORTRAIT}
@@ -160,10 +154,10 @@ export function HistoryPage() {
                 />
               </div>
               <div className="p-5 space-y-2">
-                <p className="text-xs uppercase tracking-[0.14em] text-[#6B1D2F] font-semibold">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#1D44B8] font-semibold">
                   {t('Contribute Records', 'दस्तावेज़ जोड़ें')}
                 </p>
-                <p className="text-sm text-[#57534E] leading-relaxed">
+                <p className="text-sm text-[#4B5563] leading-relaxed">
                   {t(
                     'Have old Bahi entries, copperplates, land records, or ancestral photographs from Parbatsar? Share them securely with the archive team.',
                     'क्या आपके पास परबतसर की पुरानी बही, ताम्रपत्र, दस्तावेज़ या प्राचीन छायाचित्र हैं? कृपया अभिलेख टीम के साथ साझा करें।',
@@ -171,7 +165,7 @@ export function HistoryPage() {
                 </p>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B1D2F] hover:underline pt-1"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1D44B8] hover:underline pt-1"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>{t('Submit Historical Reference', 'संदर्भ भेजें')}</span>
@@ -202,10 +196,7 @@ export function GotraPage() {
         isVerified={data.isVerified}
         actions={
           isAdmin ? (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
-            >
+            <Link to="/admin" className="btn-royal btn-royal-sm">
               <Edit3 className="w-4 h-4" />
               <span>{t('Update Gotra & Deities', 'गोत्र व कुलदेवी संपादित करें')}</span>
             </Link>
@@ -213,41 +204,41 @@ export function GotraPage() {
         }
       />
 
-      <div className="max-w-5xl mx-auto px-6 py-12 space-y-10">
-        <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 md:p-8">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#6B1D2F] font-semibold mb-4">
-            <Sparkles className="w-4 h-4 text-[#B6862D]" />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div className="archive-card p-6 md:p-8">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#1D44B8] font-semibold mb-4">
+            <Sparkles className="w-4 h-4 text-[#B8921D]" />
             <span>{t('Ancestral Identity Ledger', 'पैतृक पहचान विवरण')}</span>
           </div>
 
-          <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[#E5DEC9] pt-6">
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[#D6DFEE] pt-6">
             <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-[#57534E]">
+              <dt className="text-xs uppercase tracking-[0.14em] text-[#4B5563]">
                 {t('Family Gotra', 'पारिवारिक गोत्र')}
               </dt>
-              <dd className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+              <dd className="font-serif text-xl font-semibold text-[#111827] mt-1">
                 {data.gotraName || t('Pending Elder Verification', 'वरिष्ठजनों द्वारा पुष्टि शेष')}
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-[#57534E]">
+              <dt className="text-xs uppercase tracking-[0.14em] text-[#4B5563]">
                 {t('Kuldevta', 'कुलदेवता')}
               </dt>
-              <dd className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+              <dd className="font-serif text-xl font-semibold text-[#111827] mt-1">
                 {data.kuldevtaName || t('Pending Verification', 'सत्यापन शेष')}
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.14em] text-[#57534E]">
+              <dt className="text-xs uppercase tracking-[0.14em] text-[#4B5563]">
                 {t('Kuldevi', 'कुलदेवी')}
               </dt>
-              <dd className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+              <dd className="font-serif text-xl font-semibold text-[#111827] mt-1">
                 {data.kuldeviName || t('Pending Verification', 'सत्यापन शेष')}
               </dd>
             </div>
           </dl>
 
-          <p className="mt-6 pt-5 border-t border-[#E5DEC9] text-sm text-[#57534E] leading-relaxed">
+          <p className="mt-6 pt-5 border-t border-[#D6DFEE] text-sm text-[#4B5563] leading-relaxed">
             {t(data.summary || '', data.summaryHi || '')}
           </p>
         </div>
@@ -256,15 +247,15 @@ export function GotraPage() {
           {(data.entries || []).map((entry) => (
             <div
               key={entry.id}
-              className="bg-white border border-[#E5DEC9] rounded-xl p-6 space-y-2.5"
+              className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-2.5"
             >
-              <p className="text-xs uppercase tracking-[0.14em] text-[#B6862D] font-semibold">
+              <p className="text-xs uppercase tracking-[0.14em] text-[#B8921D] font-semibold">
                 {entry.era}
               </p>
-              <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+              <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                 {t(entry.title, entry.titleHi)}
               </h2>
-              <p className="text-sm text-[#57534E] leading-relaxed">
+              <p className="text-sm text-[#4B5563] leading-relaxed">
                 {t(entry.body, entry.bodyHi)}
               </p>
             </div>
@@ -296,10 +287,7 @@ export function ParbatsarPage() {
         isVerified={data.isVerified}
         actions={
           isAdmin ? (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
-            >
+            <Link to="/admin" className="btn-royal btn-royal-sm">
               <Edit3 className="w-4 h-4" />
               <span>{t('Edit Parbatsar Guide', 'संपादन करें')}</span>
             </Link>
@@ -307,10 +295,10 @@ export function ParbatsarPage() {
         }
       />
 
-      <div className="max-w-6xl mx-auto px-6 py-12 space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] lg:h-full rounded-xl overflow-hidden border border-[#D8CBB0]">
+            <div className="aspect-[4/3] lg:h-full rounded-xl overflow-hidden border border-[#C9D4EA]">
               <HeritageImage
                 src={HERITAGE_ASSETS.PARBATSAR_VISTA}
                 alt={t('Parbatsar town sandstone architecture and stepwell', 'परबतसर का ऐतिहासिक स्थापत्य और बावड़ी')}
@@ -323,23 +311,23 @@ export function ParbatsarPage() {
               <Landmark className="w-4 h-4" />
               <span>{t('Origin & Heritage Anchor', 'मूल स्थान एवं सांस्कृतिक केंद्र')}</span>
             </div>
-            <p className="text-base md:text-lg text-[#1C1917] leading-relaxed">
+            <p className="text-base md:text-lg text-[#111827] leading-relaxed">
               {t(data.summary || '', data.summaryHi || '')}
             </p>
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#E5DEC9]">
+            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#D6DFEE]">
               <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+                <p className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                   {t('Rooted Members', 'परबतसर मूल सदस्य')}
                 </p>
-                <p className="font-serif text-3xl font-bold text-[#6B1D2F] tabular-nums mt-1">
+                <p className="font-serif text-3xl font-bold text-[#1D44B8] tabular-nums mt-1">
                   {parbatsarMembers.length}
                 </p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+                <p className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                   {t('Region', 'क्षेत्र')}
                 </p>
-                <p className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+                <p className="font-serif text-xl font-semibold text-[#111827] mt-1">
                   {t('Didwana-Kuchaman / Nagaur Belt', 'डीडवाना-कुचामन / नागौर अंचल')}
                 </p>
               </div>
@@ -348,33 +336,33 @@ export function ParbatsarPage() {
         </div>
 
         {/* Verified Parbatsar Family Residence Ledger */}
-        <div className="bg-white border border-[#D8CBB0] rounded-xl p-6 sm:p-8 shadow-xs">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#6E182B] font-semibold mb-4">
+        <div className="bg-white border border-[#C9D4EA] rounded-xl p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#1D44B8] font-semibold mb-4">
             <MapPin className="w-4 h-4" />
             <span>{t('Verified Family Residence · Parbatsar', 'केरापा परिवार का सत्यापित निवास')}</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[#E5DEC9]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[#D6DFEE]">
             <div>
-              <p className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+              <p className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                 {t('Residence (निवास)', 'निवास')}
               </p>
-              <p className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+              <p className="font-serif text-xl font-semibold text-[#111827] mt-1">
                 {t('Near Petrol Pump, Ward No. 19', 'पेट्रोल पंप के पास, वार्ड नंबर 19')}
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+              <p className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                 {t('Tehsil (तहसील)', 'तहसील')}
               </p>
-              <p className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+              <p className="font-serif text-xl font-semibold text-[#111827] mt-1">
                 {t('Parbatsar', 'परबतसर')}
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+              <p className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                 {t('District & State (जिला)', 'जिला एवं राज्य')}
               </p>
-              <p className="font-serif text-xl font-semibold text-[#1C1917] mt-1">
+              <p className="font-serif text-xl font-semibold text-[#111827] mt-1">
                 {t('Didwana-Kuchaman (Nagaur), Raj.', 'डीडवाना-कुचामन (नागौर), राजस्थान')}
               </p>
             </div>
@@ -385,15 +373,15 @@ export function ParbatsarPage() {
           {(data.entries || []).map((entry) => (
             <div
               key={entry.id}
-              className="bg-white border border-[#E5DEC9] rounded-xl p-6 space-y-2.5"
+              className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-2.5"
             >
-              <p className="text-xs uppercase tracking-[0.14em] text-[#B6862D] font-semibold">
+              <p className="text-xs uppercase tracking-[0.14em] text-[#B8921D] font-semibold">
                 {entry.era}
               </p>
-              <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+              <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                 {t(entry.title, entry.titleHi)}
               </h2>
-              <p className="text-sm text-[#57534E] leading-relaxed">
+              <p className="text-sm text-[#4B5563] leading-relaxed">
                 {t(entry.body, entry.bodyHi)}
               </p>
             </div>

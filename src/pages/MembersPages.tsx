@@ -148,7 +148,7 @@ export function MembersDirectoryPage() {
             <button
               type="button"
               onClick={() => setShowSubmitModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
+              className="btn-royal btn-royal-sm"
             >
               <UserPlus className="w-4 h-4" />
               <span>{t('Submit Member Profile', 'नया सदस्य जोड़ें')}</span>
@@ -157,7 +157,7 @@ export function MembersDirectoryPage() {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
+              className="btn-royal btn-royal-sm"
             >
               <UserPlus className="w-4 h-4" />
               <span>{t('Sign In to Add Member', 'सदस्य जोड़ने हेतु लॉगिन करें')}</span>
@@ -166,24 +166,24 @@ export function MembersDirectoryPage() {
         }
       />
 
-      <div className="max-w-7xl mx-auto px-6 py-8 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Search & Filter Toolbar */}
-        <div className="bg-white border border-[#E5DEC9] rounded-xl p-4 flex flex-wrap items-center gap-3">
+        <div className="archive-card p-4 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-[#57534E] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#4B5563] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={queryText}
               onChange={(e) => setQueryText(e.target.value)}
               placeholder={t('Search by name, city, or profession...', 'नाम, शहर या व्यवसाय से खोजें...')}
-              className="w-full pl-9 pr-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg focus:outline-none focus:border-[#6B1D2F]"
+              className="w-full pl-9 pr-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg focus:outline-none focus:border-[#1D44B8]"
             />
           </div>
 
           <select
             value={branchFilter}
             onChange={(e) => setBranchFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg"
+            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           >
             <option value="all">{t('All Branches', 'सभी शाखाएँ')}</option>
             {branches.map((b) => (
@@ -196,7 +196,7 @@ export function MembersDirectoryPage() {
           <select
             value={genFilter}
             onChange={(e) => setGenFilter(e.target.value)}
-            className="px-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg"
+            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           >
             <option value="all">{t('All Generations', 'सभी पीढ़ियां')}</option>
             {generations.map((g) => (
@@ -206,14 +206,14 @@ export function MembersDirectoryPage() {
             ))}
           </select>
 
-          <div className="inline-flex p-1 bg-[#F3ECE0] rounded-lg">
+          <div className="inline-flex p-1 bg-[#EEF2FA] rounded-lg">
             {(['all', 'living', 'ancestor'] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setLivingFilter(st)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  livingFilter === st ? 'bg-white text-[#6B1D2F] shadow-xs' : 'text-[#57534E]'
+                  livingFilter === st ? 'bg-white text-[#1D44B8] shadow-xs' : 'text-[#4B5563]'
                 }`}
               >
                 {st === 'all'
@@ -232,11 +232,11 @@ export function MembersDirectoryPage() {
             <Link
               key={m.id}
               to={`/members/${m.id}`}
-              className="group bg-white border border-[#E5DEC9] rounded-xl p-6 hover:border-[#B6862D] transition-colors flex flex-col justify-between space-y-4"
+              className="group archive-card-interactive p-6 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 text-xs text-[#57534E]">
-                  <span className="font-semibold text-[#6B1D2F] tabular-nums">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#4B5563]">
+                  <span className="font-semibold text-[#1D44B8] tabular-nums">
                     {t(`Gen ${m.generation}`, `पीढ़ी ${m.generation}`)}
                   </span>
                   <span>
@@ -251,32 +251,32 @@ export function MembersDirectoryPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-xl overflow-hidden border border-[#E5DEC9] bg-[#F3ECE0] shrink-0 flex items-center justify-center">
+                  <div className="w-14 h-16 rounded-xl overflow-hidden border border-[#D6DFEE] bg-[#EEF2FA] shrink-0 flex items-center justify-center">
                     {m.photoUrl ? (
                       <HeritageImage
                         src={m.photoUrl}
                         alt={t(m.fullName, m.fullNameHi)}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                     ) : (
-                      <span className="font-serif text-xl font-bold text-[#6B1D2F]">
+                      <span className="font-serif text-xl font-bold text-[#1D44B8]">
                         {m.fullName.charAt(0)}
                       </span>
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h2 className="font-serif text-xl font-semibold text-[#1C1917] group-hover:text-[#6B1D2F] transition-colors">
+                    <h2 className="font-serif text-xl font-semibold text-[#111827] group-hover:text-[#1D44B8] transition-colors">
                       {t(m.fullName, m.fullNameHi)}
                     </h2>
-                    <p className="text-xs text-[#57534E] mt-0.5 truncate">
+                    <p className="text-xs text-[#4B5563] mt-0.5 truncate">
                       {branchMap.get(m.branchId) || m.branchId}
                     </p>
                   </div>
                 </div>
 
-                <div className="text-sm text-[#44403C] space-y-1 pt-2 border-t border-[#E5DEC9]/70">
+                <div className="text-sm text-[#44403C] space-y-1 pt-2 border-t border-[#D6DFEE]/70">
                   {m.profession && <p className="truncate">{m.profession}</p>}
-                  <p className="text-xs text-[#57534E]">
+                  <p className="text-xs text-[#4B5563]">
                     {m.city ? `${m.city}, ${m.country || 'India'}` : m.nativeVillage}
                     {m.nativeVillage && m.city && m.city !== m.nativeVillage
                       ? ` · ${t('Native', 'मूल')}: ${m.nativeVillage}`
@@ -285,7 +285,7 @@ export function MembersDirectoryPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-medium text-[#6B1D2F]">
+              <div className="flex items-center justify-between text-xs font-medium text-[#1D44B8]">
                 <span>{t('View Profile', 'प्रोफ़ाइल देखें')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -297,15 +297,15 @@ export function MembersDirectoryPage() {
       {/* Submit Member Profile Modal */}
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-[#FBF8F3] border border-[#E5DEC9] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#E5DEC9] pb-4">
-              <h2 className="font-serif text-2xl font-bold text-[#1C1917]">
+          <div className="bg-[#F8FAFC] border border-[#D6DFEE] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-4">
+              <h2 className="font-serif text-2xl font-bold text-[#111827]">
                 {t('Submit Family Member Profile', 'परिवार सदस्य विवरण जोड़ें')}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowSubmitModal(false)}
-                className="p-2 rounded-lg border border-[#E5DEC9] bg-white"
+                className="p-2 rounded-lg border border-[#D6DFEE] bg-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -320,34 +320,34 @@ export function MembersDirectoryPage() {
             <form onSubmit={handleSubmitProfile} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Full Name (English) *', 'पूरा नाम (अंग्रेज़ी) *')}
                   </label>
                   <input
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Full Name (Hindi)', 'पूरा नाम (हिन्दी)')}
                   </label>
                   <input
                     value={fullNameHi}
                     onChange={(e) => setFullNameHi(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Family Branch', 'परिवार शाखा')}
                   </label>
                   <select
                     value={branchId}
                     onChange={(e) => setBranchId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -358,7 +358,7 @@ export function MembersDirectoryPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#57534E] mb-1">
+                    <label className="block text-xs font-medium text-[#4B5563] mb-1">
                       {t('Generation', 'पीढ़ी')}
                     </label>
                     <input
@@ -367,17 +367,17 @@ export function MembersDirectoryPage() {
                       max={20}
                       value={generation}
                       onChange={(e) => setGeneration(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#57534E] mb-1">
+                    <label className="block text-xs font-medium text-[#4B5563] mb-1">
                       {t('Gender', 'लिंग')}
                     </label>
                     <select
                       value={gender}
                       onChange={(e) => setGender(e.target.value as 'male' | 'female' | 'other')}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                     >
                       <option value="male">{t('Male', 'पुरुष')}</option>
                       <option value="female">{t('Female', 'महिला')}</option>
@@ -386,77 +386,77 @@ export function MembersDirectoryPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t("Father's Name", 'पिता का नाम')}
                   </label>
                   <input
                     value={fatherName}
                     onChange={(e) => setFatherName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t("Mother's Name", 'माता का नाम')}
                   </label>
                   <input
                     value={motherName}
                     onChange={(e) => setMotherName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Spouse Name', 'जीवनसाथी का नाम')}
                   </label>
                   <input
                     value={spouseName}
                     onChange={(e) => setSpouseName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Birth Year (Optional)', 'जन्म वर्ष (वैकल्पिक)')}
                   </label>
                   <input
                     value={birthYear}
                     onChange={(e) => setBirthYear(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Education', 'शिक्षा')}
                   </label>
                   <input
                     value={education}
                     onChange={(e) => setEducation(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Profession', 'व्यवसाय / सेवा')}
                   </label>
                   <input
                     value={profession}
                     onChange={(e) => setProfession(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Current City', 'वर्तमान शहर')}
                   </label>
                   <input
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('State / Country', 'राज्य / देश')}
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -464,44 +464,44 @@ export function MembersDirectoryPage() {
                       value={stateName}
                       onChange={(e) => setStateName(e.target.value)}
                       placeholder="State"
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                     />
                     <input
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       placeholder="Country"
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#57534E] mb-1">
+                <label className="block text-xs font-medium text-[#4B5563] mb-1">
                   {t('Native Village', 'पैतृक गांव / नगर')}
                 </label>
                 <input
                   value={nativeVillage}
                   onChange={(e) => setNativeVillage(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#57534E] mb-1">
+                <label className="block text-xs font-medium text-[#4B5563] mb-1">
                   {t('Short Biography', 'संक्षिप्त जीवन परिचय')}
                 </label>
                 <textarea
                   rows={3}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                 />
               </div>
 
               {/* Privacy & Minor Safeguards */}
-              <div className="bg-[#F4EFE6] border border-[#E5DEC9] rounded-xl p-4 space-y-3">
-                <p className="text-xs uppercase tracking-[0.14em] text-[#6B1D2F] font-semibold">
+              <div className="bg-[#EEF2FA] border border-[#D6DFEE] rounded-xl p-4 space-y-3">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#1D44B8] font-semibold">
                   {t('Privacy & Contact Protection (Private by Default)', 'गोपनीयता एवं सुरक्षा')}
                 </p>
                 <div className="flex flex-wrap gap-5 text-sm">
@@ -528,13 +528,13 @@ export function MembersDirectoryPage() {
 
                 {!isMinor && (
                   <div>
-                    <label className="block text-xs font-medium text-[#57534E] mb-1">
+                    <label className="block text-xs font-medium text-[#4B5563] mb-1">
                       {t('Directory Visibility', 'प्रोफ़ाइल दृश्यता')}
                     </label>
                     <select
                       value={visibility}
                       onChange={(e) => setVisibility(e.target.value as 'public' | 'family')}
-                      className="px-3 py-1.5 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                      className="px-3 py-1.5 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                     >
                       <option value="public">{t('Public Heritage Archive', 'सार्वजनिक अभिलेख')}</option>
                       <option value="family">{t('Family Members Only (Behind Login)', 'केवल लॉगिन किए परिवारजन')}</option>
@@ -547,13 +547,13 @@ export function MembersDirectoryPage() {
                     value={privatePhone}
                     onChange={(e) => setPrivatePhone(e.target.value)}
                     placeholder={t('Private Phone (Never Public)', 'निजी फोन नंबर (सार्वजनिक नहीं)')}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                   <input
                     value={privateEmail}
                     onChange={(e) => setPrivateEmail(e.target.value)}
                     placeholder={t('Private Email (Never Public)', 'निजी ईमेल (सार्वजनिक नहीं)')}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
               </div>
@@ -562,14 +562,14 @@ export function MembersDirectoryPage() {
                 <button
                   type="button"
                   onClick={() => setShowSubmitModal(false)}
-                  className="px-4 py-2 text-sm text-[#57534E]"
+                  className="btn-royal-secondary btn-royal-sm"
                 >
                   {t('Cancel', 'रद्द करें')}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220] disabled:opacity-60"
+                  className="btn-royal btn-royal-sm"
                 >
                   {submitting ? t('Saving...', 'सुरक्षित हो रहा है...') : t('Submit Profile', 'विवरण भेजें')}
                 </button>
@@ -607,10 +607,10 @@ export function MemberProfilePage() {
   if (!member) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-20 text-center space-y-4">
-        <h1 className="font-serif text-3xl text-[#1C1917]">
+        <h1 className="font-serif text-3xl text-[#111827]">
           {t('Member record not found', 'सदस्य विवरण उपलब्ध नहीं है')}
         </h1>
-        <Link to="/members" className="text-sm font-medium text-[#6B1D2F] hover:underline">
+        <Link to="/members" className="text-sm font-medium text-[#1D44B8] hover:underline">
           {t('Return to Members Directory', 'सदस्य सूची पर लौटें')}
         </Link>
       </div>
@@ -631,7 +631,7 @@ export function MemberProfilePage() {
         actions={
           <Link
             to="/members"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#D8CBB0] rounded-lg text-sm font-medium hover:bg-[#F3ECE0]"
+            className="btn-royal-secondary btn-royal-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{t('All Members', 'सभी सदस्य')}</span>
@@ -639,35 +639,36 @@ export function MemberProfilePage() {
         }
       />
 
-      <div className="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4 space-y-6">
-          <div className="aspect-square rounded-xl overflow-hidden border border-[#D8CBB0] bg-[#F3ECE0] flex items-center justify-center">
+          <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#C9D4EA] bg-[#EEF2FA] shadow-sm flex items-center justify-center">
             {member.photoUrl ? (
               <HeritageImage
                 src={member.photoUrl}
                 alt={t(member.fullName, member.fullNameHi)}
                 fallbackTitle={t(member.fullName, member.fullNameHi)}
+                className="w-full h-full object-cover object-top"
               />
             ) : (
-              <span className="font-serif text-6xl font-bold text-[#6B1D2F]">
+              <span className="font-serif text-6xl font-bold text-[#1D44B8]">
                 {member.fullName.charAt(0)}
               </span>
             )}
           </div>
 
-          <div className="bg-white border border-[#E5DEC9] rounded-xl p-5 space-y-3 text-sm">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#6B1D2F] font-semibold">
+          <div className="bg-white border border-[#D6DFEE] rounded-xl p-5 space-y-3 text-sm">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#1D44B8] font-semibold">
               <Lock className="w-3.5 h-3.5" />
               <span>{t('Private Contact Record', 'निजी संपर्क विवरण')}</span>
             </div>
             {privateContact ? (
-              <div className="space-y-2 text-sm text-[#1C1917]">
+              <div className="space-y-2 text-sm text-[#111827]">
                 {privateContact.phone && <p>{t('Phone', 'फोन')}: {privateContact.phone}</p>}
                 {privateContact.email && <p>{t('Email', 'ईमेल')}: {privateContact.email}</p>}
                 {privateContact.exactBirthDate && <p>{t('DOB', 'जन्म तिथि')}: {privateContact.exactBirthDate}</p>}
               </div>
             ) : (
-              <p className="text-xs text-[#57534E] leading-relaxed">
+              <p className="text-xs text-[#4B5563] leading-relaxed">
                 {t(
                   'Phone numbers and exact personal contact details are never displayed publicly. Only the profile owner or verified Admin can access private contact records.',
                   'फोन नंबर और व्यक्तिगत संपर्क विवरण कभी सार्वजनिक नहीं किए जाते। केवल प्रोफ़ाइल स्वामी या एडमिन ही इसे देख सकते हैं।',
@@ -679,8 +680,8 @@ export function MemberProfilePage() {
 
         <div className="lg:col-span-8 space-y-8">
           {(member.bio || member.bioHi) && (
-            <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 md:p-8 space-y-2">
-              <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+            <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 md:p-8 space-y-2">
+              <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                 {t('Biography & Life Sketch', 'जीवन परिचय')}
               </h2>
               <p className="text-base text-[#44403C] leading-relaxed">
@@ -689,48 +690,48 @@ export function MemberProfilePage() {
             </div>
           )}
 
-          <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 md:p-8">
-            <h2 className="font-serif text-2xl font-semibold text-[#1C1917] mb-5">
+          <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 md:p-8">
+            <h2 className="font-serif text-2xl font-semibold text-[#111827] mb-5">
               {t('Lineage & Profile Ledger', 'वंशावली एवं व्यक्तिगत विवरण')}
             </h2>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm border-t border-[#E5DEC9] pt-5">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm border-t border-[#D6DFEE] pt-5">
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t("Father's Name", 'पिता का नाम')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">{member.fatherName || t('Not recorded', 'दर्ज नहीं')}</dd>
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t("Father's Name", 'पिता का नाम')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">{member.fatherName || t('Not recorded', 'दर्ज नहीं')}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t("Mother's Name", 'माता का नाम')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">{member.motherName || t('Not recorded', 'दर्ज नहीं')}</dd>
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t("Mother's Name", 'माता का नाम')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">{member.motherName || t('Not recorded', 'दर्ज नहीं')}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t('Spouse', 'जीवनसाथी')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">{member.spouseName || t('Not recorded', 'दर्ज नहीं')}</dd>
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t('Spouse', 'जीवनसाथी')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">{member.spouseName || t('Not recorded', 'दर्ज नहीं')}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t('Children', 'संतान')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t('Children', 'संतान')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">
                   {member.childrenNames && member.childrenNames.length > 0
                     ? member.childrenNames.join(', ')
                     : t('Not recorded', 'दर्ज नहीं')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t('Education', 'शिक्षा')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">{member.education || t('Not recorded', 'दर्ज नहीं')}</dd>
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t('Education', 'शिक्षा')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">{member.education || t('Not recorded', 'दर्ज नहीं')}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t('Profession', 'व्यवसाय / कार्य')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">{member.profession || t('Not recorded', 'दर्ज नहीं')}</dd>
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t('Profession', 'व्यवसाय / कार्य')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">{member.profession || t('Not recorded', 'दर्ज नहीं')}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t('Current City & Country', 'वर्तमान निवास')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t('Current City & Country', 'वर्तमान निवास')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">
                   {member.city ? `${member.city}${member.state ? `, ${member.state}` : ''}, ${member.country || 'India'}` : t('Not shared', 'साझा नहीं')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">{t('Native Village', 'पैतृक गांव / नगर')}</dt>
-                <dd className="font-medium text-[#1C1917] mt-1">{member.nativeVillage}</dd>
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">{t('Native Village', 'पैतृक गांव / नगर')}</dt>
+                <dd className="font-medium text-[#111827] mt-1">{member.nativeVillage}</dd>
               </div>
             </dl>
           </div>
@@ -755,17 +756,17 @@ export function BranchesPage() {
         isDemo={branches.some((b) => b.isDemoData)}
       />
 
-      <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {branches.map((branch) => {
           const count = members.filter((m) => m.branchId === branch.id).length;
           return (
             <div
               key={branch.id}
-              className="bg-white border border-[#E5DEC9] rounded-xl p-6 flex flex-col justify-between space-y-5"
+              className="archive-card-interactive p-6 flex flex-col justify-between space-y-5"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs text-[#57534E]">
-                  <span className="inline-flex items-center gap-1.5 text-[#6B1D2F] font-semibold uppercase tracking-[0.12em]">
+                <div className="flex items-center justify-between text-xs text-[#4B5563]">
+                  <span className="inline-flex items-center gap-1.5 text-[#1D44B8] font-semibold uppercase tracking-[0.12em]">
                     <GitBranch className="w-3.5 h-3.5" />
                     <span>{t(`Branch ${branch.order}`, `शाखा ${branch.order}`)}</span>
                   </span>
@@ -774,32 +775,32 @@ export function BranchesPage() {
                   </span>
                 </div>
 
-                <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+                <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                   {t(branch.name, branch.nameHi)}
                 </h2>
 
                 {(branch.patriarchName || branch.patriarchNameHi) && (
-                  <p className="text-xs text-[#57534E]">
-                    <span className="font-medium text-[#1C1917]">{t('Branch Elder', 'शाखा प्रमुख')}:</span>{' '}
+                  <p className="text-xs text-[#4B5563]">
+                    <span className="font-medium text-[#111827]">{t('Branch Elder', 'शाखा प्रमुख')}:</span>{' '}
                     {t(branch.patriarchName || '', branch.patriarchNameHi || '')}
                   </p>
                 )}
 
                 {branch.originPlace && (
-                  <p className="text-xs text-[#B6862D] font-medium">{branch.originPlace}</p>
+                  <p className="text-xs text-[#B8921D] font-medium">{branch.originPlace}</p>
                 )}
 
                 {(branch.description || branch.descriptionHi) && (
-                  <p className="text-sm text-[#57534E] leading-relaxed">
+                  <p className="text-sm text-[#4B5563] leading-relaxed">
                     {t(branch.description || '', branch.descriptionHi || '')}
                   </p>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#E5DEC9] flex items-center justify-between text-xs font-medium">
+              <div className="pt-4 border-t border-[#D6DFEE] flex items-center justify-between text-xs font-medium">
                 <Link
                   to={`/tree?branch=${branch.id}`}
-                  className="text-[#6B1D2F] hover:underline inline-flex items-center gap-1"
+                  className="text-[#1D44B8] hover:underline inline-flex items-center gap-1"
                 >
                   <UserCheck className="w-3.5 h-3.5" />
                   <span>{t('View in Tree', 'वंशावली देखें')}</span>

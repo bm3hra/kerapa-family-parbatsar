@@ -8,6 +8,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ArchiveProvider } from './context/ArchiveContext';
 import { Layout } from './components/Layout';
+import { SeoHead } from './components/SeoHead';
 import { HomePage } from './pages/HomePage';
 import { AboutPage, GotraPage, HistoryPage, ParbatsarPage } from './pages/HeritagePages';
 import { FamilyTreePage } from './pages/FamilyTreePage';
@@ -17,6 +18,7 @@ import { PhotoGalleryPage, VideoGalleryPage } from './pages/MediaPages';
 import { ContactPage, EventsPage, TributesPage } from './pages/CommunityPages';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { CustomPageView } from './pages/CustomPageView';
+import { SitemapPage } from './pages/SitemapPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -32,6 +34,7 @@ export default function App() {
       <ArchiveProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <SeoHead />
           <Layout>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -49,6 +52,7 @@ export default function App() {
               <Route path="/events" element={<EventsPage />} />
               <Route path="/tributes" element={<TributesPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/sitemap" element={<SitemapPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/page/:slug" element={<CustomPageView />} />
               <Route path="*" element={<HomePage />} />

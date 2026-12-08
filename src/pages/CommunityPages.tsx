@@ -72,7 +72,7 @@ export function EventsPage() {
             <button
               type="button"
               onClick={() => setShowAdd(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg"
+              className="btn-royal btn-royal-sm"
             >
               <Plus className="w-4 h-4" />
               <span>{t('Post Announcement', 'सूचना जोड़ें')}</span>
@@ -81,7 +81,7 @@ export function EventsPage() {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg"
+              className="btn-royal btn-royal-sm"
             >
               <Calendar className="w-4 h-4" />
               <span>{t('Sign In to Post Event', 'सूचना हेतु लॉगिन करें')}</span>
@@ -90,17 +90,17 @@ export function EventsPage() {
         }
       />
 
-      <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="flex flex-wrap gap-2">
           {EVENT_CATS.map((c) => (
             <button
               key={c.key}
               type="button"
               onClick={() => setCatFilter(c.key)}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors ${
+              className={`min-h-[40px] px-4 py-2 text-xs font-semibold rounded-lg border transition-all duration-150 cursor-pointer ${
                 catFilter === c.key
-                  ? 'bg-[#6B1D2F] text-white border-[#6B1D2F]'
-                  : 'bg-white text-[#57534E] border-[#E5DEC9] hover:border-[#B6862D]'
+                  ? 'bg-[#1D44B8] text-white border-[#1D44B8] shadow-xs'
+                  : 'bg-white text-[#4B5563] border-[#D6DFEE] hover:border-[#B8921D] hover:text-[#1D44B8]'
               }`}
             >
               {t(c.labelEn, c.labelHi)}
@@ -112,19 +112,19 @@ export function EventsPage() {
           {filtered.map((ev) => (
             <article
               key={ev.id}
-              className="bg-white border border-[#E5DEC9] rounded-xl p-6 space-y-3"
+              className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3"
             >
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
-                <span className="font-semibold text-[#6B1D2F] uppercase tracking-[0.12em]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
+                <span className="font-semibold text-[#1D44B8] uppercase tracking-[0.12em]">
                   {ev.category}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="tabular-nums font-medium text-[#1C1917]">{ev.eventDate}</span>
+                <span className="tabular-nums font-medium text-[#111827]">{ev.eventDate}</span>
                 {ev.location && (
                   <>
                     <span aria-hidden="true">·</span>
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#B6862D]" />
+                      <MapPin className="w-3 h-3 text-[#B8921D]" />
                       {ev.location}
                     </span>
                   </>
@@ -136,11 +136,11 @@ export function EventsPage() {
                   </>
                 )}
               </div>
-              <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+              <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                 {t(ev.title, ev.titleHi)}
               </h2>
               {(ev.description || ev.descriptionHi) && (
-                <p className="text-sm text-[#57534E] leading-relaxed">
+                <p className="text-sm text-[#4B5563] leading-relaxed">
                   {t(ev.description || '', ev.descriptionHi || '')}
                 </p>
               )}
@@ -151,8 +151,8 @@ export function EventsPage() {
 
       {showAdd && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-[#FBF8F3] border border-[#E5DEC9] rounded-xl max-w-lg w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E5DEC9] pb-3">
+          <div className="bg-[#F8FAFC] border border-[#D6DFEE] rounded-xl max-w-lg w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
               <h2 className="font-serif text-2xl font-bold">{t('Post Family Event', 'पारिवारिक सूचना जोड़ें')}</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="p-1.5 border rounded-lg bg-white">
                 <X className="w-4 h-4" />
@@ -164,7 +164,7 @@ export function EventsPage() {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as EventCategory)}
-                  className="px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                  className="px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                 >
                   {EVENT_CATS.filter((c) => c.key !== 'all').map((c) => (
                     <option key={c.key} value={c.key}>
@@ -177,7 +177,7 @@ export function EventsPage() {
                   required
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                  className="px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                 />
               </div>
               <input
@@ -185,32 +185,32 @@ export function EventsPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={t('Title (English) *', 'शीर्षक (अंग्रेज़ी) *')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <input
                 value={titleHi}
                 onChange={(e) => setTitleHi(e.target.value)}
                 placeholder={t('Title (Hindi)', 'शीर्षक (हिन्दी)')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <input
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder={t('City / Venue', 'स्थान / शहर')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <textarea
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t('Details', 'विवरण')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#57534E]">
+                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#4B5563]">
                   {t('Close', 'बंद करें')}
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#6B1D2F] text-white text-sm rounded-lg">
+                <button type="submit" className="px-4 py-2 bg-[#1D44B8] text-white text-sm rounded-lg">
                   {t('Submit', 'भेजें')}
                 </button>
               </div>
@@ -272,7 +272,7 @@ export function TributesPage() {
             <button
               type="button"
               onClick={() => setShowAdd(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg"
+              className="btn-royal btn-royal-sm"
             >
               <Heart className="w-4 h-4" />
               <span>{t('Write a Tribute', 'श्रद्धांजलि लिखें')}</span>
@@ -281,7 +281,7 @@ export function TributesPage() {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg"
+              className="btn-royal btn-royal-sm"
             >
               <Heart className="w-4 h-4" />
               <span>{t('Sign In to Share Memory', 'स्मृति साझा करने हेतु लॉगिन करें')}</span>
@@ -290,19 +290,19 @@ export function TributesPage() {
         }
       />
 
-      <div className="max-w-5xl mx-auto px-6 py-12 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
         {tributes.map((item) => (
           <article
             key={item.id}
-            className="bg-white border border-[#E5DEC9] rounded-xl p-6 md:p-8 space-y-4"
+            className="bg-white border border-[#D6DFEE] rounded-xl p-6 md:p-8 space-y-4"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5DEC9] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D6DFEE] pb-4">
               <div>
-                <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+                <h2 className="font-serif text-2xl font-semibold text-[#111827]">
                   {t(item.honoreeName, item.honoreeNameHi)}
                 </h2>
                 {item.yearsLabel && (
-                  <p className="text-xs text-[#B6862D] font-medium tabular-nums mt-0.5">
+                  <p className="text-xs text-[#B8921D] font-medium tabular-nums mt-0.5">
                     {item.yearsLabel}
                   </p>
                 )}
@@ -316,7 +316,7 @@ export function TributesPage() {
               “{t(item.message, item.messageHi || item.message)}”
             </blockquote>
 
-            <p className="text-xs text-[#57534E]">
+            <p className="text-xs text-[#4B5563]">
               — {item.authorName}
               {item.relationship ? ` · ${item.relationship}` : ''}
             </p>
@@ -326,8 +326,8 @@ export function TributesPage() {
 
       {showAdd && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-[#FBF8F3] border border-[#E5DEC9] rounded-xl max-w-lg w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E5DEC9] pb-3">
+          <div className="bg-[#F8FAFC] border border-[#D6DFEE] rounded-xl max-w-lg w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
               <h2 className="font-serif text-2xl font-bold">{t('Share Tribute / Memory', 'स्मृति एवं श्रद्धांजलि')}</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="p-1.5 border rounded-lg bg-white">
                 <X className="w-4 h-4" />
@@ -340,19 +340,19 @@ export function TributesPage() {
                 value={honoreeName}
                 onChange={(e) => setHonoreeName(e.target.value)}
                 placeholder={t('Honoree Full Name (English) *', 'स्मरण किए जाने वाले वरिष्ठ का नाम *')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <input
                 value={honoreeNameHi}
                 onChange={(e) => setHonoreeNameHi(e.target.value)}
                 placeholder={t('Honoree Name (Hindi)', 'नाम (हिन्दी)')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <input
                 value={yearsLabel}
                 onChange={(e) => setYearsLabel(e.target.value)}
                 placeholder={t('Life Years (e.g. 1924 – 2004)', 'जीवन काल (जैसे 1924 – 2004)')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <div className="grid grid-cols-2 gap-3">
                 <input
@@ -360,13 +360,13 @@ export function TributesPage() {
                   value={authorName}
                   onChange={(e) => setAuthorName(e.target.value)}
                   placeholder={t('Your Name *', 'आपका नाम *')}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                 />
                 <input
                   value={relationship}
                   onChange={(e) => setRelationship(e.target.value)}
                   placeholder={t('Relationship', 'संबंध')}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
                 />
               </div>
               <textarea
@@ -375,13 +375,13 @@ export function TributesPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t('Memory or tribute message *', 'स्मृति या श्रद्धांजलि संदेश *')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#D8CBB0] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
               />
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#57534E]">
+                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#4B5563]">
                   {t('Close', 'बंद करें')}
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#6B1D2F] text-white text-sm rounded-lg">
+                <button type="submit" className="px-4 py-2 bg-[#1D44B8] text-white text-sm rounded-lg">
                   {t('Submit Tribute', 'भेजें')}
                 </button>
               </div>
@@ -434,34 +434,34 @@ export function ContactPage() {
 
       <div className="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 space-y-3">
-            <MapPin className="w-6 h-6 text-[#6B1D2F]" strokeWidth={1.6} />
-            <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+          <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3">
+            <MapPin className="w-6 h-6 text-[#1D44B8]" strokeWidth={1.6} />
+            <h2 className="font-serif text-2xl font-semibold text-[#111827]">
               {t('Family Residence', 'पारिवारिक निवास')}
             </h2>
-            <dl className="space-y-2 text-sm text-[#44403C] pt-2 border-t border-[#E5DEC9]">
+            <dl className="space-y-2 text-sm text-[#44403C] pt-2 border-t border-[#D6DFEE]">
               <div>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+                <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                   {t('Address / निवास', 'निवास')}
                 </dt>
-                <dd className="font-medium text-[#1C1917] mt-0.5">
+                <dd className="font-medium text-[#111827] mt-0.5">
                   {t('Near Petrol Pump, Ward No. 19', 'पेट्रोल पंप के पास, वार्ड नंबर 19')}
                 </dd>
               </div>
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+                  <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                     {t('Tehsil / तहसील', 'तहसील')}
                   </dt>
-                  <dd className="font-medium text-[#1C1917] mt-0.5">
+                  <dd className="font-medium text-[#111827] mt-0.5">
                     {t('Parbatsar', 'परबतसर')}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.12em] text-[#57534E]">
+                  <dt className="text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                     {t('District / जिला', 'जिला')}
                   </dt>
-                  <dd className="font-medium text-[#1C1917] mt-0.5">
+                  <dd className="font-medium text-[#111827] mt-0.5">
                     {t('Didwana-Kuchaman (Nagaur), Rajasthan', 'डीडवाना-कुचामन (नागौर), राजस्थान')}
                   </dd>
                 </div>
@@ -469,12 +469,12 @@ export function ContactPage() {
             </dl>
           </div>
 
-          <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 space-y-4">
-            <Mail className="w-6 h-6 text-[#6B1D2F]" strokeWidth={1.6} />
-            <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+          <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4">
+            <Mail className="w-6 h-6 text-[#1D44B8]" strokeWidth={1.6} />
+            <h2 className="font-serif text-2xl font-semibold text-[#111827]">
               {t('How to Contribute', 'योगदान कैसे करें')}
             </h2>
-            <ul className="space-y-3 text-sm text-[#57534E] leading-relaxed">
+            <ul className="space-y-3 text-sm text-[#4B5563] leading-relaxed">
               <li>
                 {t(
                   '1. Share verified names, parent-child links, and branch origins from elder interviews or family bahis.',
@@ -498,13 +498,13 @@ export function ContactPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="bg-white border border-[#E5DEC9] rounded-xl p-6 md:p-8 space-y-5">
-            <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+          <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 md:p-8 space-y-5">
+            <h2 className="font-serif text-2xl font-semibold text-[#111827]">
               {t('Send a Private Archive Message', 'निजी संदेश भेजें')}
             </h2>
 
             {!user ? (
-              <div className="bg-[#F4EFE6] border border-[#E5DEC9] rounded-xl p-6 space-y-4">
+              <div className="bg-[#EEF2FA] border border-[#D6DFEE] rounded-xl p-6 space-y-4">
                 <p className="text-sm text-[#44403C] leading-relaxed">
                   {t(
                     'To protect the family archive from automated spam and ensure authentic family communication, please sign in with Google before sending an inquiry.',
@@ -514,7 +514,7 @@ export function ContactPage() {
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="px-5 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220]"
+                  className="btn-royal"
                 >
                   {t('Sign In with Google', 'गूगल से साइन इन करें')}
                 </button>
@@ -532,30 +532,30 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#57534E] mb-1">
+                    <label className="block text-xs font-medium text-[#4B5563] mb-1">
                       {t('Your Name *', 'आपका नाम *')}
                     </label>
                     <input
                       required
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#57534E] mb-1">
+                    <label className="block text-xs font-medium text-[#4B5563] mb-1">
                       {t('Current City', 'वर्तमान शहर')}
                     </label>
                     <input
                       value={senderCity}
                       onChange={(e) => setSenderCity(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Subject *', 'विषय *')}
                   </label>
                   <input
@@ -563,12 +563,12 @@ export function ContactPage() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder={t('e.g. Lineage verification / Gotra update', 'जैसे: वंशावली सत्यापन / गोत्र विवरण')}
-                    className="w-full px-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#57534E] mb-1">
+                  <label className="block text-xs font-medium text-[#4B5563] mb-1">
                     {t('Message *', 'संदेश *')}
                   </label>
                   <textarea
@@ -576,14 +576,14 @@ export function ContactPage() {
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#FBF8F3] border border-[#D8CBB0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={sending}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#6B1D2F] text-white text-sm font-medium rounded-lg hover:bg-[#4E1220] disabled:opacity-60"
+                  className="btn-royal"
                 >
                   <Send className="w-4 h-4" />
                   <span>{sending ? t('Sending...', 'भेजा जा रहा है...') : t('Send Inquiry', 'संदेश भेजें')}</span>

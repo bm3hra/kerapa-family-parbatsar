@@ -456,7 +456,8 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     const needsParbatsarUpdate =
       !liveHeritage.parbatsar ||
       Boolean(liveHeritage.parbatsar.entries?.some((e) => e.id === 'pbt_2' && !e.verified)) ||
-      !(liveHeritage.parbatsar.subtitle || '').includes('Ward No. 19');
+      !(liveHeritage.parbatsar.subtitle || '').includes('District: Didwana-Kuchaman') ||
+      !(liveHeritage.parbatsar.subtitleHi || '').includes('जिला: डीडवाना-कुचामन');
     const needsTananSpellingUpdate =
       liveMembers.some((m) => `${m.fullNameHi} ${m.bioHi || ''}`.includes('तानण')) ||
       liveBranches.some((b) => `${b.nameHi} ${b.descriptionHi || ''}`.includes('तानण')) ||
@@ -493,22 +494,105 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
                 existingMediaMap.get(x.id)?.url === '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png'),
           ).length
         : 0;
-    return missingMembers + missingPhotos + (needsParbatsarUpdate ? 1 : 0) + (needsTananSpellingUpdate ? 1 : 0) + (needsNareshUpdate ? 1 : 0) + missingMedia;
+    const needsGen1LateUpdate = liveMembers.some(
+      (m) =>
+        (m.id === 'kerapa_nunda_ram' && (!m.fullName.startsWith('Late ') || m.isLiving)) ||
+        (m.id === 'kerapa_birji_devi' && (!m.fullName.startsWith('Late ') || m.isLiving)),
+    );
+    const needsDistrictUpdate =
+      Boolean(liveHeritage.about?.summaryHi?.includes('परबतसर (नागौर, राजस्थान)')) ||
+      Boolean(liveHeritage.about?.summary?.includes('Parbatsar, Nagaur, Rajasthan')) ||
+      Boolean(liveHeritage.history?.summaryHi?.includes('परबतसर (नागौर, राजस्थान)'));
+    return (
+      missingMembers +
+      missingPhotos +
+      (needsParbatsarUpdate ? 1 : 0) +
+      (needsTananSpellingUpdate ? 1 : 0) +
+      (needsNareshUpdate ? 1 : 0) +
+      (needsDistrictUpdate ? 1 : 0) +
+      (needsGen1LateUpdate ? 1 : 0) +
+      missingMedia
+    );
   }, [usingDemoFallback, liveMembers, liveBranches, liveMedia, liveTributes, liveHeritage]);
 
   const branches = liveBranches.length > 0 ? liveBranches : DEMO_BRANCHES;
-  const members = liveMembers.length > 0 ? liveMembers : (usingDemoFallback ? DEMO_MEMBERS : []);
-  const heritageContent = useMemo(
-    () => ({
-      about: liveHeritage.about ?? DEMO_HERITAGE_CONTENT.about,
-      history: liveHeritage.history ?? DEMO_HERITAGE_CONTENT.history,
+  const members = useMemo(() => {
+    const base = liveMembers.length > 0 ? liveMembers : (usingDemoFallback ? DEMO_MEMBERS : []);
+    const demoById = new Map(DEMO_MEMBERS.map((m) => [m.id, m]));
+    return base.map((m) => {
+      const def = demoById.get(m.id);
+      if (
+        def &&
+        (m.id === 'kerapa_nunda_ram' || m.id === 'kerapa_birji_devi') &&
+        (!m.fullName.startsWith('Late ') || m.isLiving || !m.bioHi?.includes('स्व. श्रीमती बिरजी देवी'))
+      ) {
+        return {
+          ...m,
+          fullName: def.fullName,
+          fullNameHi: def.fullNameHi,
+          spouseName: def.spouseName,
+          isLiving: false,
+          profession: def.profession,
+          bio: def.bio,
+          bioHi: def.bioHi,
+          photoUrl: m.photoUrl || def.photoUrl,
+        };
+      }
+      if (def?.photoUrl && !m.photoUrl) {
+        return {
+          ...m,
+          photoUrl: def.photoUrl,
+        };
+      }
+      return m;
+    });
+  }, [liveMembers, usingDemoFallback]);
+  const heritageContent = useMemo(() => {
+    const normalizeSection = (section: HeritageContent): HeritageContent => ({
+      ...section,
+      summary: section.summary
+        ?.replace(/Parbatsar, Nagaur, Rajasthan/g, 'Parbatsar, District: Didwana-Kuchaman (Nagaur), Rajasthan')
+        .replace(/Parbatsar, Nagaur district, Rajasthan/g, 'Parbatsar, District: Didwana-Kuchaman (Nagaur), Rajasthan')
+        .replace(/Parbatsar \(Nagaur\), Rajasthan/g, 'Parbatsar, District: Didwana-Kuchaman (Nagaur), Rajasthan'),
+      summaryHi: section.summaryHi?.replace(
+        /परबतसर \(नागौर, राजस्थान\)/g,
+        'परबतसर, जिला: डीडवाना-कुचामन (नागौर), राजस्थान',
+      ),
+      entries: section.entries?.map((e) => ({
+        ...e,
+        body: e.body.replace(/Parbatsar \(Nagaur\), Rajasthan/g, 'Parbatsar, District: Didwana-Kuchaman (Nagaur), Rajasthan'),
+        bodyHi: e.bodyHi.replace(
+          /परबतसर \(नागौर, राजस्थान\)/g,
+          'परबतसर, जिला: डीडवाना-कुचामन (नागौर), राजस्थान',
+        ),
+      })),
+    });
+    const rawParbatsar = liveHeritage.parbatsar ?? DEMO_HERITAGE_CONTENT.parbatsar;
+    const normalizedParbatsar: HeritageContent = {
+      ...rawParbatsar,
+      subtitle:
+        rawParbatsar.subtitle && rawParbatsar.subtitle.includes('District: Didwana-Kuchaman')
+          ? rawParbatsar.subtitle
+          : DEMO_HERITAGE_CONTENT.parbatsar.subtitle,
+      subtitleHi:
+        rawParbatsar.subtitleHi && rawParbatsar.subtitleHi.includes('जिला: डीडवाना-कुचामन')
+          ? rawParbatsar.subtitleHi
+          : DEMO_HERITAGE_CONTENT.parbatsar.subtitleHi,
+    };
+    return {
+      about: normalizeSection(liveHeritage.about ?? DEMO_HERITAGE_CONTENT.about),
+      history: normalizeSection(liveHeritage.history ?? DEMO_HERITAGE_CONTENT.history),
       gotra: liveHeritage.gotra ?? DEMO_HERITAGE_CONTENT.gotra,
-      parbatsar: liveHeritage.parbatsar ?? DEMO_HERITAGE_CONTENT.parbatsar,
-    }),
-    [liveHeritage],
-  );
+      parbatsar: normalizedParbatsar,
+    };
+  }, [liveHeritage]);
   const media = useMemo(() => {
-    if (!usingDemoFallback) return liveMedia;
+    const verifiedSeedMedia = DEMO_MEDIA.filter((dm) => !dm.isDemoData);
+    if (!usingDemoFallback) {
+      const liveIds = new Set(liveMedia.map((x) => x.id));
+      const missingVerified = verifiedSeedMedia.filter((dm) => !liveIds.has(dm.id));
+      return missingVerified.length > 0 ? [...liveMedia, ...missingVerified] : liveMedia;
+    }
     if (liveMedia.length === 0) return DEMO_MEDIA;
     const liveIds = new Set(liveMedia.map((x) => x.id));
     return [...liveMedia, ...DEMO_MEDIA.filter((dm) => !liveIds.has(dm.id))];
@@ -1048,12 +1132,24 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     const needsParbatsarUpdate =
       !liveHeritage.parbatsar ||
       Boolean(liveHeritage.parbatsar.entries?.some((e) => e.id === 'pbt_2' && !e.verified)) ||
-      !(liveHeritage.parbatsar.subtitle || '').includes('Ward No. 19');
+      !(liveHeritage.parbatsar.subtitle || '').includes('District: Didwana-Kuchaman') ||
+      !(liveHeritage.parbatsar.subtitleHi || '').includes('जिला: डीडवाना-कुचामन');
     if (needsParbatsarUpdate) {
       await saveHeritageSection(DEMO_HERITAGE_CONTENT.parbatsar);
       addedCount += 1;
     }
-    if (liveHeritage.history?.entries?.some((e) => e.bodyHi.includes('तानण'))) {
+    if (
+      !liveHeritage.about ||
+      liveHeritage.about.summaryHi?.includes('परबतसर (नागौर, राजस्थान)') ||
+      liveHeritage.about.summary?.includes('Parbatsar, Nagaur, Rajasthan')
+    ) {
+      await saveHeritageSection(DEMO_HERITAGE_CONTENT.about);
+      addedCount += 1;
+    }
+    if (
+      liveHeritage.history?.entries?.some((e) => e.bodyHi.includes('तानण')) ||
+      liveHeritage.history?.summaryHi?.includes('परबतसर (नागौर, राजस्थान)')
+    ) {
       await saveHeritageSection(DEMO_HERITAGE_CONTENT.history);
       addedCount += 1;
     }
@@ -1073,7 +1169,9 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       } else if (
         `${existing.fullNameHi} ${existing.bioHi || ''}`.includes('तानण') ||
         (member.id === 'kerapa_jai_son2_pending' && existing.fullName.includes('Name Pending')) ||
-        (member.id === 'kerapa_yashoda' && existing.spouseId !== 'kerapa_prem_bamniya')
+        (member.id === 'kerapa_yashoda' && existing.spouseId !== 'kerapa_prem_bamniya') ||
+        ((member.id === 'kerapa_nunda_ram' || member.id === 'kerapa_birji_devi') &&
+          (!existing.fullName.startsWith('Late ') || existing.isLiving))
       ) {
         await saveMember(member);
         addedCount += 1;

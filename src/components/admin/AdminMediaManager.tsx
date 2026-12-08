@@ -133,28 +133,28 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
       {/* Add / Edit Image or Video Form */}
       <form
         onSubmit={handleSubmit}
-        className="lg:col-span-5 bg-white border border-[#E2D9C8] rounded-xl p-6 space-y-4 h-fit"
+        className="lg:col-span-5 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4 h-fit"
       >
-        <div className="flex items-center justify-between border-b border-[#E2D9C8] pb-3">
-          <h2 className="font-serif text-2xl font-bold text-[#191614]">
+        <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+          <h2 className="font-serif text-2xl font-bold text-[#111827]">
             {editingId
               ? t('Edit Image / Video', 'मीडिया संपादित करें')
               : t('Add New Image or Video', 'नया चित्र या वीडियो जोड़ें')}
           </h2>
           {editingId && (
-            <button type="button" onClick={() => resetForm()} className="text-xs text-[#6E182B] underline">
+            <button type="button" onClick={() => resetForm()} className="text-xs text-[#1D44B8] underline">
               {t('+ New', '+ नया')}
             </button>
           )}
         </div>
 
         {/* Photo / Video Type Switch */}
-        <div className="grid grid-cols-2 gap-2 p-1 bg-[#F2ECE1] rounded-lg">
+        <div className="grid grid-cols-2 gap-2 p-1 bg-[#EEF2FA] rounded-lg">
           <button
             type="button"
             onClick={() => setMediaType('photo')}
             className={`inline-flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-md transition-colors ${
-              mediaType === 'photo' ? 'bg-[#6E182B] text-white' : 'text-[#5C554E] hover:text-[#191614]'
+              mediaType === 'photo' ? 'bg-[#1D44B8] text-white' : 'text-[#4B5563] hover:text-[#111827]'
             }`}
           >
             <ImageIcon className="w-4 h-4" />
@@ -164,7 +164,7 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
             type="button"
             onClick={() => setMediaType('video')}
             className={`inline-flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-md transition-colors ${
-              mediaType === 'video' ? 'bg-[#6E182B] text-white' : 'text-[#5C554E] hover:text-[#191614]'
+              mediaType === 'video' ? 'bg-[#1D44B8] text-white' : 'text-[#4B5563] hover:text-[#111827]'
             }`}
           >
             <Film className="w-4 h-4" />
@@ -177,20 +177,20 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={t('Title (English) *', 'शीर्षक (अंग्रेज़ी) *')}
-          className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+          className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
         />
         <input
           value={titleHi}
           onChange={(e) => setTitleHi(e.target.value)}
           placeholder={t('Title (Hindi)', 'शीर्षक (हिन्दी)')}
-          className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+          className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
         />
 
         <div className="grid grid-cols-2 gap-2.5">
           <select
             value={album}
             onChange={(e) => setAlbum(e.target.value as MediaAlbum)}
-            className="px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           >
             {ALBUMS.map((al) => (
               <option key={al.key} value={al.key}>
@@ -202,15 +202,15 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
             value={dateLabel}
             onChange={(e) => setDateLabel(e.target.value)}
             placeholder={t('Year / Occasion', 'वर्ष / अवसर')}
-            className="px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
         </div>
 
         {/* Media Source: File Upload for Photo or Video URL */}
         {mediaType === 'photo' ? (
-          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9C8] space-y-2.5">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#6E182B] text-white text-xs font-medium rounded-lg cursor-pointer hover:bg-[#4F0F1E]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#1D44B8] text-white text-xs font-medium rounded-lg cursor-pointer hover:bg-[#0D1E70]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>
                   {uploading
@@ -219,24 +219,24 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
                 </span>
                 <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
               </label>
-              <span className="text-[11px] text-[#5C554E]">{t('or paste URL below', 'या नीचे URL पेस्ट करें')}</span>
+              <span className="text-[11px] text-[#4B5563]">{t('or paste URL below', 'या नीचे URL पेस्ट करें')}</span>
             </div>
             <input
               required
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder={t('Image URL or Uploaded Photo *', 'चित्र URL या अपलोड किया चित्र *')}
-              className="w-full px-3 py-2 text-xs bg-white border border-[#D8CBB0] rounded-lg"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
             />
             {url && (
-              <div className="h-40 rounded-lg overflow-hidden border border-[#E2D9C8] bg-white">
+              <div className="h-40 rounded-lg overflow-hidden border border-[#D6DFEE] bg-white">
                 <HeritageImage src={url} alt={title || 'Preview'} className="w-full h-full object-contain" />
               </div>
             )}
           </div>
         ) : (
-          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9C8] space-y-2.5">
-            <label className="block text-xs font-medium text-[#6E182B]">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-2.5">
+            <label className="block text-xs font-medium text-[#1D44B8]">
               {t(
                 'Video Link (YouTube, YouTube Shorts, Vimeo, Google Drive, or MP4)',
                 'वीडियो लिंक (YouTube, Vimeo, Google Drive या MP4)',
@@ -247,10 +247,10 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full px-3 py-2 text-xs bg-white border border-[#D8CBB0] rounded-lg"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
             />
             {url.trim() && (
-              <div className="aspect-video rounded-lg overflow-hidden border border-[#E2D9C8] bg-[#191614]">
+              <div className="aspect-video rounded-lg overflow-hidden border border-[#D6DFEE] bg-[#111827]">
                 <VideoPlayer url={url.trim()} title={title || 'Video Preview'} />
               </div>
             )}
@@ -261,7 +261,7 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
           value={tags}
           onChange={(e) => setTags(e.target.value)}
           placeholder={t('Tagged Family Members (comma separated)', 'संबंधित सदस्य नाम (अल्पविराम से)')}
-          className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+          className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -270,14 +270,14 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder={t('Caption / Story (English)', 'विवरण (अंग्रेज़ी)')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
           <textarea
             rows={2}
             value={captionHi}
             onChange={(e) => setCaptionHi(e.target.value)}
             placeholder={t('Caption / Story (Hindi)', 'विवरण (हिन्दी)')}
-            className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           />
         </div>
 
@@ -285,7 +285,7 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
           <select
             value={visibility}
             onChange={(e) => setVisibility(e.target.value as 'public' | 'family')}
-            className="px-3 py-1.5 text-xs bg-[#FAF7F2] border border-[#D8CBB0] rounded-lg"
+            className="px-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
           >
             <option value="public">{t('Public Gallery', 'सार्वजनिक गैलरी')}</option>
             <option value="family">{t('Family Members Only', 'केवल परिवार सदस्य')}</option>
@@ -303,7 +303,7 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
         <button
           type="submit"
           disabled={busy || uploading}
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#6E182B] text-white text-sm font-medium rounded-lg hover:bg-[#4F0F1E] disabled:opacity-60"
+          className="w-full inline-flex items-center justify-center gap-2 py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70] disabled:opacity-60"
         >
           <Plus className="w-4 h-4" />
           <span>
@@ -317,9 +317,9 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
       </form>
 
       {/* Existing Media Library */}
-      <div className="lg:col-span-7 bg-white border border-[#E2D9C8] rounded-xl p-6 space-y-4">
+      <div className="lg:col-span-7 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-serif text-2xl font-bold text-[#191614]">
+          <h2 className="font-serif text-2xl font-bold text-[#111827]">
             {t(`Media Archive (${filteredMedia.length})`, `चित्र एवं चलचित्र संग्रह (${filteredMedia.length})`)}
           </h2>
           <div className="flex gap-1.5">
@@ -330,8 +330,8 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
                 onClick={() => setFilterType(kind)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg border capitalize ${
                   filterType === kind
-                    ? 'bg-[#6E182B] text-white border-[#6E182B]'
-                    : 'bg-[#FAF7F2] border-[#D8CBB0] text-[#5C554E]'
+                    ? 'bg-[#1D44B8] text-white border-[#1D44B8]'
+                    : 'bg-[#F8FAFC] border-[#C9D4EA] text-[#4B5563]'
                 }`}
               >
                 {kind === 'all'
@@ -348,9 +348,9 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
           {filteredMedia.map((item) => (
             <div
               key={item.id}
-              className="border border-[#E2D9C8] rounded-xl overflow-hidden bg-[#FAF7F2] flex flex-col"
+              className="border border-[#D6DFEE] rounded-xl overflow-hidden bg-[#F8FAFC] flex flex-col"
             >
-              <div className="aspect-[16/10] bg-[#191614] overflow-hidden relative">
+              <div className="aspect-[16/10] bg-[#111827] overflow-hidden relative">
                 {item.mediaType === 'photo' ? (
                   <HeritageImage
                     src={item.url}
@@ -363,19 +363,19 @@ export function AdminMediaManager({ defaultType = 'photo', onStatus }: AdminMedi
               </div>
               <div className="p-3.5 flex items-start justify-between gap-2 bg-white flex-1">
                 <div className="min-w-0">
-                  <p className="text-[11px] uppercase tracking-wider text-[#A67C2E] font-semibold">
+                  <p className="text-[11px] uppercase tracking-wider text-[#B8921D] font-semibold">
                     {item.mediaType} · {item.album}
                   </p>
-                  <p className="font-semibold text-sm text-[#191614] truncate">
+                  <p className="font-semibold text-sm text-[#111827] truncate">
                     {t(item.title, item.titleHi)}
                   </p>
-                  {item.dateLabel && <p className="text-xs text-[#5C554E]">{item.dateLabel}</p>}
+                  {item.dateLabel && <p className="text-xs text-[#4B5563]">{item.dateLabel}</p>}
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     onClick={() => loadForEdit(item)}
-                    className="p-1.5 rounded border border-[#D8CBB0] hover:bg-[#F2ECE1]"
+                    className="p-1.5 rounded border border-[#C9D4EA] hover:bg-[#EEF2FA]"
                     title={t('Edit', 'संपादित करें')}
                   >
                     <Edit3 className="w-3.5 h-3.5" />

@@ -46,7 +46,7 @@ export async function compressImageToDataUrl(
     for (let attempt = 0; attempt < 6; attempt += 1) {
       canvas.width = Math.max(120, Math.round(width * scale));
       canvas.height = Math.max(120, Math.round(height * scale));
-      ctx.fillStyle = '#FAF7F2';
+      ctx.fillStyle = '#F8FAFC';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       result = canvas.toDataURL('image/jpeg', quality);
