@@ -131,6 +131,8 @@ const LEGACY_PORTRAIT_URLS = new Set<string>([
   '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png',
   '/assets/aistudio/Mr._Jay_Narayan_Kerapa_4e69d3be.png',
   '/assets/aistudio/Bhanwar_Mehra_445d938d.jpg',
+  '/assets/aistudio/Bright_Clear_Portrait_with_Red_Tilak_306318ab.png',
+  '/assets/aistudio/Mrs._Shivani_Mehra__jaipur_0085601e.jpg',
 ]);
 
 function isLegacyPortraitUrl(url?: string): boolean {
@@ -156,6 +158,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
   const [liveTributes, setLiveTributes] = useState<TributeItem[]>([]);
   const [inquiries, setInquiries] = useState<ContactInquiry[]>([]);
   const [liveCustomPages, setLiveCustomPages] = useState<CustomPage[]>([]);
+  const [locallyDeletedMemberIds, setLocallyDeletedMemberIds] = useState<Set<string>>(() => new Set());
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
@@ -517,6 +520,11 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       Boolean(liveHeritage.about?.summaryHi?.includes('परबतसर (नागौर, राजस्थान)')) ||
       Boolean(liveHeritage.about?.summary?.includes('Parbatsar, Nagaur, Rajasthan')) ||
       Boolean(liveHeritage.history?.summaryHi?.includes('परबतसर (नागौर, राजस्थान)'));
+    const needsHistoryChapterUpdate = Boolean(
+      liveHeritage.history &&
+        (!liveHeritage.history.entries?.some((e) => e.id === 'hist_1951') ||
+          !liveHeritage.history.entries?.some((e) => e.id === 'hist_1951_1970' && e.bodyHi.includes('कृषि'))),
+    );
     return (
       missingMembers +
       missingPhotos +
@@ -525,13 +533,32 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       (needsNareshUpdate ? 1 : 0) +
       (needsDistrictUpdate ? 1 : 0) +
       (needsGen1LateUpdate ? 1 : 0) +
+      (needsHistoryChapterUpdate ? 1 : 0) +
       missingMedia
     );
   }, [usingDemoFallback, liveMembers, liveBranches, liveMedia, liveTributes, liveHeritage]);
 
-  const branches = liveBranches.length > 0 ? liveBranches : DEMO_BRANCHES;
+  const branches = useMemo(() => {
+    if (liveBranches.length === 0) return DEMO_BRANCHES;
+    const liveIds = new Set(liveBranches.map((b) => b.id));
+    const missingVerified = DEMO_BRANCHES.filter((b) => !b.isDemoData && !liveIds.has(b.id));
+    return missingVerified.length > 0
+      ? [...liveBranches, ...missingVerified].sort((a, b) => a.order - b.order)
+      : liveBranches;
+  }, [liveBranches]);
   const members = useMemo(() => {
-    const base = liveMembers.length > 0 ? liveMembers : (usingDemoFallback ? DEMO_MEMBERS : []);
+    const liveIds = new Set(liveMembers.map((m) => m.id));
+    const missingVerified = DEMO_MEMBERS.filter(
+      (dm) => !dm.isDemoData && !liveIds.has(dm.id) && !locallyDeletedMemberIds.has(dm.id),
+    );
+    const base =
+      liveMembers.length > 0
+        ? missingVerified.length > 0
+          ? [...liveMembers, ...missingVerified]
+          : liveMembers
+        : usingDemoFallback
+        ? DEMO_MEMBERS
+        : [];
     const demoById = new Map(DEMO_MEMBERS.map((m) => [m.id, m]));
     return base.map((m) => {
       const def = demoById.get(m.id);
@@ -560,7 +587,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       }
       return m;
     });
-  }, [liveMembers, usingDemoFallback]);
+  }, [liveMembers, usingDemoFallback, locallyDeletedMemberIds]);
   const heritageContent = useMemo(() => {
     const normalizeSection = (section: HeritageContent): HeritageContent => ({
       ...section,
@@ -593,9 +620,17 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
           ? rawParbatsar.subtitleHi
           : DEMO_HERITAGE_CONTENT.parbatsar.subtitleHi,
     };
+    const rawHistory = liveHeritage.history;
+    const isLegacyHistory = Boolean(
+      rawHistory &&
+        (!rawHistory.entries?.some((e) => e.id === 'hist_1951') ||
+          !rawHistory.entries?.some((e) => e.id === 'hist_1951_1970' && e.bodyHi.includes('कृषि'))),
+    );
     return {
       about: normalizeSection(liveHeritage.about ?? DEMO_HERITAGE_CONTENT.about),
-      history: normalizeSection(liveHeritage.history ?? DEMO_HERITAGE_CONTENT.history),
+      history: normalizeSection(
+        !rawHistory || isLegacyHistory ? DEMO_HERITAGE_CONTENT.history : rawHistory,
+      ),
       gotra: liveHeritage.gotra ?? DEMO_HERITAGE_CONTENT.gotra,
       parbatsar: normalizedParbatsar,
     };
@@ -697,17 +732,29 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       if (!user) throw new Error('Authentication required');
       const id = sanitizeId(member.id);
       const ref = doc(db, 'members', id);
+      const safeBranchId = sanitizeId(member.branchId);
       const existingSnap = await getDoc(ref);
+      const isExisting = existingSnap.exists();
       const isMinor = Boolean(member.isMinor);
       const safeStatus = isAdmin ? member.status : 'pending';
       const safeVerified = isAdmin ? Boolean(member.isVerified) : false;
+
+      if (!isExisting && isAdmin) {
+        const branchSnap = await getDoc(doc(db, 'branches', safeBranchId));
+        if (!branchSnap.exists()) {
+          const seedBranch = DEMO_BRANCHES.find((b) => b.id === safeBranchId);
+          if (seedBranch) {
+            await saveBranch(seedBranch);
+          }
+        }
+      }
 
       const payload: Record<string, unknown> = {
         fullName: clampStr(member.fullName, 140),
         fullNameHi: clampStr(member.fullNameHi || member.fullName, 140),
         gender: member.gender,
         generation: Math.min(30, Math.max(1, Number(member.generation) || 1)),
-        branchId: sanitizeId(member.branchId),
+        branchId: safeBranchId,
         isLiving: Boolean(member.isLiving),
         isMinor,
         nativeVillage: clampStr(member.nativeVillage || 'Parbatsar', 120),
@@ -717,36 +764,49 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
         isDemoData: Boolean(member.isDemoData),
       };
 
-      if (member.fatherId) payload.fatherId = clampStr(member.fatherId, 128);
-      if (member.fatherName) payload.fatherName = clampStr(member.fatherName, 140);
-      if (member.motherId) payload.motherId = clampStr(member.motherId, 128);
-      if (member.motherName) payload.motherName = clampStr(member.motherName, 140);
-      if (member.spouseId) payload.spouseId = clampStr(member.spouseId, 128);
-      if (member.spouseName) payload.spouseName = clampStr(member.spouseName, 140);
-      if (member.childrenNames && member.childrenNames.length > 0) {
-        payload.childrenNames = member.childrenNames.slice(0, 20).map((c) => clampStr(c, 120));
+      const setOptStr = (key: string, val: string | undefined, max: number) => {
+        const cleaned = clampStr(val, max);
+        if (cleaned || isExisting) {
+          payload[key] = cleaned;
+        }
+      };
+
+      setOptStr('fatherId', member.fatherId, 128);
+      setOptStr('fatherName', member.fatherName, 140);
+      setOptStr('motherId', member.motherId, 128);
+      setOptStr('motherName', member.motherName, 140);
+      setOptStr('spouseId', member.spouseId, 128);
+      setOptStr('spouseName', member.spouseName, 140);
+
+      const cleanChildren = (member.childrenNames ?? [])
+        .map((c) => clampStr(c, 120))
+        .filter(Boolean)
+        .slice(0, 20);
+      if (cleanChildren.length > 0 || isExisting) {
+        payload.childrenNames = cleanChildren;
       }
+
       const cleanBirthDate = clampStr(member.birthDate, 32);
       const cleanAnniversary = clampStr(member.marriageAnniversary, 32);
       const derivedBirthYear =
         clampStr(member.birthYear, 16) ||
         (cleanBirthDate.match(/^(\d{4})/)?.[1] ?? '');
 
-      if (derivedBirthYear) payload.birthYear = derivedBirthYear;
-      if (cleanBirthDate || existingSnap.exists()) payload.birthDate = cleanBirthDate;
-      if (cleanAnniversary || existingSnap.exists()) payload.marriageAnniversary = cleanAnniversary;
-      if (member.deathYear) payload.deathYear = clampStr(member.deathYear, 16);
-      if (member.education) payload.education = clampStr(member.education, 200);
-      if (member.profession) payload.profession = clampStr(member.profession, 200);
-      if (member.city) payload.city = clampStr(member.city, 100);
-      if (member.state) payload.state = clampStr(member.state, 100);
-      if (member.country) payload.country = clampStr(member.country, 100);
-      if (member.bio) payload.bio = clampStr(member.bio, 2000);
-      if (member.bioHi) payload.bioHi = clampStr(member.bioHi, 2000);
-      if (member.photoUrl) payload.photoUrl = clampStr(member.photoUrl, 250000);
+      if (derivedBirthYear || isExisting) payload.birthYear = derivedBirthYear;
+      if (cleanBirthDate || isExisting) payload.birthDate = cleanBirthDate;
+      if (cleanAnniversary || isExisting) payload.marriageAnniversary = cleanAnniversary;
+      setOptStr('deathYear', member.deathYear, 16);
+      setOptStr('education', member.education, 200);
+      setOptStr('profession', member.profession, 200);
+      setOptStr('city', member.city, 100);
+      setOptStr('state', member.state, 100);
+      setOptStr('country', member.country, 100);
+      setOptStr('bio', member.bio, 2000);
+      setOptStr('bioHi', member.bioHi, 2000);
+      setOptStr('photoUrl', member.photoUrl, 250000);
 
       try {
-        if (existingSnap.exists()) {
+        if (isExisting) {
           await updateDoc(ref, { ...payload, updatedAt: serverTimestamp() });
         } else {
           await setDoc(ref, {
@@ -757,28 +817,46 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
           });
         }
 
-        if (privateContact && (privateContact.phone || privateContact.email || privateContact.exactBirthDate || privateContact.privateNotes)) {
+        if (
+          privateContact &&
+          (privateContact.phone !== undefined ||
+            privateContact.email !== undefined ||
+            privateContact.exactBirthDate !== undefined ||
+            privateContact.privateNotes !== undefined)
+        ) {
           const contactRef = doc(db, 'members', id, 'private', 'contact');
           const contactSnap = await getDoc(contactRef);
-          const contactPayload = {
-            ...(privateContact.phone ? { phone: clampStr(privateContact.phone, 40) } : {}),
-            ...(privateContact.email ? { email: clampStr(privateContact.email, 200) } : {}),
-            ...(privateContact.exactBirthDate ? { exactBirthDate: clampStr(privateContact.exactBirthDate, 32) } : {}),
-            ...(privateContact.privateNotes ? { privateNotes: clampStr(privateContact.privateNotes, 500) } : {}),
-            consentGiven: Boolean(privateContact.consentGiven ?? true),
-            updatedAt: serverTimestamp(),
-          };
-          if (contactSnap.exists()) {
-            await updateDoc(contactRef, contactPayload);
-          } else {
-            await setDoc(contactRef, { ...contactPayload, ownerUid: user.uid });
+          const hasAnyContact = Boolean(
+            privateContact.phone ||
+              privateContact.email ||
+              privateContact.exactBirthDate ||
+              privateContact.privateNotes,
+          );
+          if (hasAnyContact || contactSnap.exists()) {
+            const contactPayload = {
+              ...(privateContact.phone !== undefined ? { phone: clampStr(privateContact.phone, 40) } : {}),
+              ...(privateContact.email !== undefined ? { email: clampStr(privateContact.email, 200) } : {}),
+              ...(privateContact.exactBirthDate !== undefined
+                ? { exactBirthDate: clampStr(privateContact.exactBirthDate, 32) }
+                : {}),
+              ...(privateContact.privateNotes !== undefined
+                ? { privateNotes: clampStr(privateContact.privateNotes, 500) }
+                : {}),
+              consentGiven: Boolean(privateContact.consentGiven ?? true),
+              updatedAt: serverTimestamp(),
+            };
+            if (contactSnap.exists()) {
+              await updateDoc(contactRef, contactPayload);
+            } else {
+              await setDoc(contactRef, { ...contactPayload, ownerUid: user.uid });
+            }
           }
         }
       } catch (error) {
         handleFirestoreError(error, OperationType.WRITE, `members/${id}`);
       }
     },
-    [user, isAdmin],
+    [user, isAdmin, saveBranch],
   );
 
   const updateMemberCelebrations = useCallback(
@@ -860,6 +938,11 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     const id = sanitizeId(memberId);
     try {
       await deleteDoc(doc(db, 'members', id));
+      setLocallyDeletedMemberIds((prev) => {
+        const next = new Set(prev);
+        next.add(id);
+        return next;
+      });
     } catch (error) {
       handleFirestoreError(error, OperationType.DELETE, `members/${id}`);
     }
@@ -1239,8 +1322,11 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       addedCount += 1;
     }
     if (
-      liveHeritage.history?.entries?.some((e) => e.bodyHi.includes('तानण')) ||
-      liveHeritage.history?.summaryHi?.includes('परबतसर (नागौर, राजस्थान)')
+      !liveHeritage.history ||
+      !liveHeritage.history.entries?.some((e) => e.id === 'hist_1951') ||
+      !liveHeritage.history.entries?.some((e) => e.id === 'hist_1951_1970' && e.bodyHi.includes('कृषि')) ||
+      liveHeritage.history.entries?.some((e) => e.bodyHi.includes('तानण')) ||
+      liveHeritage.history.summaryHi?.includes('परबतसर (नागौर, राजस्थान)')
     ) {
       await saveHeritageSection(DEMO_HERITAGE_CONTENT.history);
       addedCount += 1;
@@ -1272,7 +1358,9 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
           (member.id === 'kerapa_jai_narayan' ||
             member.id === 'kerapa_dharam_narayan' ||
             member.id === 'kerapa_mangi_devi' ||
-            member.id === 'kerapa_sunder_lal_mehra') &&
+            member.id === 'kerapa_sunder_lal_mehra' ||
+            member.id === 'kerapa_moda_ram' ||
+            member.id === 'kerapa_madan_mohan') &&
           member.childrenNames &&
           member.childrenNames.length > 0;
         const needsChildrenUpdate = Boolean(

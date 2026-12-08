@@ -235,8 +235,11 @@ export function FamilyTreePage() {
             const selfHasLineage = Boolean(m.fatherId || m.motherId);
             const spouseHasLineage = Boolean(spouse.fatherId || spouse.motherId);
             if (!selfHasLineage && spouseHasLineage) return false;
-            if (selfHasLineage === spouseHasLineage && m.gender === 'female' && spouse.generation === m.generation) {
-              return false;
+            if (selfHasLineage === spouseHasLineage && spouse.generation === m.generation) {
+              const selfIsKerapa = m.id.startsWith('kerapa_');
+              const spouseIsKerapa = spouse.id.startsWith('kerapa_');
+              if (!selfIsKerapa && spouseIsKerapa) return false;
+              if (selfIsKerapa === spouseIsKerapa && m.gender === 'female') return false;
             }
           }
         }
