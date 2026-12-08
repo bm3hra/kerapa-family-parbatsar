@@ -132,8 +132,8 @@ export function PhotoGalleryPage() {
               onClick={() => setAlbumFilter(al.key)}
               className={`min-h-[40px] px-4 py-2 text-xs font-semibold rounded-lg border transition-all duration-150 cursor-pointer ${
                 albumFilter === al.key
-                  ? 'bg-[#1D44B8] text-white border-[#1D44B8] shadow-xs'
-                  : 'bg-white text-[#4B5563] border-[#D6DFEE] hover:border-[#B8921D] hover:text-[#1D44B8]'
+                  ? 'bg-[#240E4E] text-[#FFE956] border-[#240E4E] shadow-xs'
+                  : 'bg-white text-[#52466B] border-[#DDD5EE] hover:border-[#240E4E] hover:bg-[#FFF9D6] hover:text-[#240E4E]'
               }`}
             >
               {t(al.labelEn, al.labelHi)}
@@ -142,7 +142,7 @@ export function PhotoGalleryPage() {
         </div>
 
         {photos.length === 0 ? (
-          <div className="archive-card p-12 text-center text-[#4B5563]">
+          <div className="archive-card p-12 text-center text-[#52466B]">
             {t('No photographs in this album yet.', 'इस श्रेणी में अभी कोई चित्र नहीं है।')}
           </div>
         ) : (
@@ -154,7 +154,7 @@ export function PhotoGalleryPage() {
                 onClick={() => setLightboxItem(photo)}
                 className="group text-left archive-card-interactive overflow-hidden flex flex-col cursor-pointer"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#EEF2FA]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#EFEBF8]">
                   <HeritageImage
                     src={photo.url}
                     alt={t(photo.title, photo.titleHi)}
@@ -163,16 +163,16 @@ export function PhotoGalleryPage() {
                   />
                 </div>
                 <div className="p-5 space-y-1.5">
-                  <p className="text-xs text-[#B8921D] font-medium capitalize">
+                  <p className="text-xs text-[#8A6D00] font-medium capitalize">
                     {photo.album}
                     {photo.dateLabel ? ` · ${photo.dateLabel}` : ''}
                     {photo.isDemoData ? ` · ${t('DEMO DATA', 'नमूना')}` : ''}
                   </p>
-                  <h2 className="font-serif text-xl font-semibold text-[#111827]">
+                  <h2 className="font-serif text-xl font-semibold text-[#1A1030]">
                     {t(photo.title, photo.titleHi)}
                   </h2>
                   {(photo.caption || photo.captionHi) && (
-                    <p className="text-sm text-[#4B5563] line-clamp-2">
+                    <p className="text-sm text-[#52466B] line-clamp-2">
                       {t(photo.caption || '', photo.captionHi || '')}
                     </p>
                   )}
@@ -186,25 +186,25 @@ export function PhotoGalleryPage() {
       {/* Lightbox Viewer */}
       {lightboxItem && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="bg-[#F8FAFC] rounded-xl max-w-4xl w-full overflow-hidden border border-[#C9D4EA]">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#D6DFEE]">
+          <div className="bg-[#F7F5FB] rounded-xl max-w-4xl w-full overflow-hidden border border-[#CFC3E6]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#DDD5EE]">
               <div>
-                <p className="text-xs text-[#1D44B8] font-semibold uppercase tracking-[0.14em]">
+                <p className="text-xs text-[#240E4E] font-semibold uppercase tracking-[0.14em]">
                   {lightboxItem.album} {lightboxItem.dateLabel ? `· ${lightboxItem.dateLabel}` : ''}
                 </p>
-                <h3 className="font-serif text-2xl font-bold text-[#111827]">
+                <h3 className="font-serif text-2xl font-bold text-[#1A1030]">
                   {t(lightboxItem.title, lightboxItem.titleHi)}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setLightboxItem(null)}
-                className="p-2 rounded-lg border border-[#D6DFEE] bg-white"
+                className="p-2 rounded-lg border border-[#DDD5EE] bg-white"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="bg-[#111827] max-h-[62vh] flex items-center justify-center overflow-hidden">
+            <div className="bg-[#1A1030] max-h-[62vh] flex items-center justify-center overflow-hidden">
               <HeritageImage
                 src={lightboxItem.url}
                 alt={t(lightboxItem.title, lightboxItem.titleHi)}
@@ -216,7 +216,7 @@ export function PhotoGalleryPage() {
                 {t(lightboxItem.caption || '', lightboxItem.captionHi || '')}
               </p>
               {lightboxItem.taggedMemberNames && lightboxItem.taggedMemberNames.length > 0 && (
-                <p className="text-xs text-[#4B5563]">
+                <p className="text-xs text-[#52466B]">
                   {t('Tagged', 'संबंधित')}: {lightboxItem.taggedMemberNames.join(', ')}
                 </p>
               )}
@@ -232,8 +232,8 @@ export function PhotoGalleryPage() {
       {/* Add Photo Modal */}
       {showAdd && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-[#F8FAFC] border border-[#D6DFEE] rounded-xl max-w-lg w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+          <div className="bg-[#F7F5FB] border border-[#DDD5EE] rounded-xl max-w-lg w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#DDD5EE] pb-3">
               <h2 className="font-serif text-2xl font-bold">{t('Submit Photograph', 'चित्र जोड़ें')}</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="p-1.5 border rounded-lg bg-white">
                 <X className="w-4 h-4" />
@@ -246,19 +246,19 @@ export function PhotoGalleryPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={t('Title (English) *', 'शीर्षक (अंग्रेज़ी) *')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <input
                 value={titleHi}
                 onChange={(e) => setTitleHi(e.target.value)}
                 placeholder={t('Title (Hindi)', 'शीर्षक (हिन्दी)')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <div className="grid grid-cols-2 gap-3">
                 <select
                   value={album}
                   onChange={(e) => setAlbum(e.target.value as MediaAlbum)}
-                  className="px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
                 >
                   {ALBUMS.filter((a) => a.key !== 'all').map((a) => (
                     <option key={a.key} value={a.key}>
@@ -270,12 +270,12 @@ export function PhotoGalleryPage() {
                   value={dateLabel}
                   onChange={(e) => setDateLabel(e.target.value)}
                   placeholder={t('Year / Date (e.g. 1995)', 'वर्ष / तिथि')}
-                  className="px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
                 />
               </div>
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium bg-[#EEF2FA] border border-[#C9D4EA] rounded-lg cursor-pointer hover:bg-[#E2E9F7] text-[#1D44B8]">
+                  <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium bg-[#EFEBF8] border border-[#CFC3E6] rounded-lg cursor-pointer hover:bg-[#E6DFF5] text-[#240E4E]">
                     <Upload className="w-3.5 h-3.5" />
                     <span>
                       {uploadingFile
@@ -289,7 +289,7 @@ export function PhotoGalleryPage() {
                       className="hidden"
                     />
                   </label>
-                  <span className="text-[11px] text-[#4B5563]">
+                  <span className="text-[11px] text-[#52466B]">
                     {t('or paste image link below', 'या नीचे चित्र URL पेस्ट करें')}
                   </span>
                 </div>
@@ -298,10 +298,10 @@ export function PhotoGalleryPage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder={t('Image URL or Uploaded Photo *', 'चित्र URL या अपलोड किया गया चित्र *')}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
                 />
                 {url && (
-                  <div className="h-32 rounded-lg overflow-hidden border border-[#D6DFEE] bg-[#EEF2FA]">
+                  <div className="h-32 rounded-lg overflow-hidden border border-[#DDD5EE] bg-[#EFEBF8]">
                     <HeritageImage src={url} alt={title || 'Preview'} className="w-full h-full object-contain" />
                   </div>
                 )}
@@ -310,16 +310,16 @@ export function PhotoGalleryPage() {
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
                 placeholder={t('Tagged members (comma separated)', 'सदस्य टैग (अल्पविराम से)')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <textarea
                 rows={2}
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
                 placeholder={t('Caption & context', 'विवरण')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
-              <label className="flex items-start gap-2 text-xs text-[#4B5563]">
+              <label className="flex items-start gap-2 text-xs text-[#52466B]">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                 <span>
                   {t(
@@ -329,10 +329,10 @@ export function PhotoGalleryPage() {
                 </span>
               </label>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#4B5563]">
+                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#52466B]">
                   {t('Close', 'बंद करें')}
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#1D44B8] text-white text-sm rounded-lg">
+                <button type="submit" className="px-4 py-2 bg-[#240E4E] text-[#FFE956] text-sm rounded-lg">
                   {t('Submit Photo', 'भेजें')}
                 </button>
               </div>
@@ -417,12 +417,12 @@ export function VideoGalleryPage() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {videos.length === 0 ? (
-          <div className="bg-white border border-[#D6DFEE] rounded-xl p-12 text-center space-y-3">
-            <Film className="w-10 h-10 text-[#B8921D] mx-auto" strokeWidth={1.5} />
-            <h2 className="font-serif text-2xl font-semibold text-[#111827]">
+          <div className="bg-white border border-[#DDD5EE] rounded-xl p-12 text-center space-y-3">
+            <Film className="w-10 h-10 text-[#8A6D00] mx-auto" strokeWidth={1.5} />
+            <h2 className="font-serif text-2xl font-semibold text-[#1A1030]">
               {t('Video Archive Ready for Family Recordings', 'चलचित्र संग्रह परिवार के वीडियो हेतु तैयार है')}
             </h2>
-            <p className="text-sm text-[#4B5563] max-w-lg mx-auto leading-relaxed">
+            <p className="text-sm text-[#52466B] max-w-lg mx-auto leading-relaxed">
               {t(
                 'No placeholder videos are fabricated. Sign in as a family member or Admin to archive interviews with elders, wedding highlights, and Parbatsar gatherings.',
                 'कोई काल्पनिक वीडियो नहीं जोड़ा गया है। वरिष्ठजनों के साक्षात्कार और पारिवारिक समारोह जोड़ने के लिए लॉगिन करें।',
@@ -432,15 +432,15 @@ export function VideoGalleryPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {videos.map((v) => (
-              <div key={v.id} className="bg-white border border-[#D6DFEE] rounded-xl overflow-hidden">
-                <div className="aspect-video bg-[#111827] flex items-center justify-center">
+              <div key={v.id} className="bg-white border border-[#DDD5EE] rounded-xl overflow-hidden">
+                <div className="aspect-video bg-[#1A1030] flex items-center justify-center">
                   <VideoPlayer url={v.url} title={t(v.title, v.titleHi)} />
                 </div>
                 <div className="p-5 space-y-1.5">
-                  <p className="text-xs text-[#B8921D]">{v.dateLabel || v.album}</p>
+                  <p className="text-xs text-[#8A6D00]">{v.dateLabel || v.album}</p>
                   <h3 className="font-serif text-xl font-semibold">{t(v.title, v.titleHi)}</h3>
                   {(v.caption || v.captionHi) && (
-                    <p className="text-sm text-[#4B5563]">{t(v.caption || '', v.captionHi || v.caption || '')}</p>
+                    <p className="text-sm text-[#52466B]">{t(v.caption || '', v.captionHi || v.caption || '')}</p>
                   )}
                 </div>
               </div>
@@ -451,8 +451,8 @@ export function VideoGalleryPage() {
 
       {showAdd && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-[#F8FAFC] border border-[#D6DFEE] rounded-xl max-w-lg w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+          <div className="bg-[#F7F5FB] border border-[#DDD5EE] rounded-xl max-w-lg w-full p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#DDD5EE] pb-3">
               <h2 className="font-serif text-2xl font-bold">{t('Submit Video Link', 'चलचित्र जोड़ें')}</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="p-1.5 border rounded-lg bg-white">
                 <X className="w-4 h-4" />
@@ -465,23 +465,23 @@ export function VideoGalleryPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={t('Title (English) *', 'शीर्षक (अंग्रेज़ी) *')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <input
                 value={titleHi}
                 onChange={(e) => setTitleHi(e.target.value)}
                 placeholder={t('Title (Hindi)', 'शीर्षक (हिन्दी)')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <input
                 required
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder={t('YouTube, Vimeo, Google Drive, or Direct MP4 URL *', 'YouTube, Vimeo या MP4 वीडियो URL *')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               {url.trim() && (
-                <div className="aspect-video rounded-lg overflow-hidden border border-[#D6DFEE] bg-[#111827]">
+                <div className="aspect-video rounded-lg overflow-hidden border border-[#DDD5EE] bg-[#1A1030]">
                   <VideoPlayer url={url.trim()} title={title || 'Video preview'} />
                 </div>
               )}
@@ -489,20 +489,20 @@ export function VideoGalleryPage() {
                 value={dateLabel}
                 onChange={(e) => setDateLabel(e.target.value)}
                 placeholder={t('Year / Occasion', 'वर्ष / अवसर')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <textarea
                 rows={2}
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
                 placeholder={t('Description', 'विवरण')}
-                className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
               />
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#4B5563]">
+                <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm text-[#52466B]">
                   {t('Close', 'बंद करें')}
                 </button>
-                <button type="submit" className="px-4 py-2 bg-[#1D44B8] text-white text-sm rounded-lg">
+                <button type="submit" className="px-4 py-2 bg-[#240E4E] text-[#FFE956] text-sm rounded-lg">
                   {t('Submit Video', 'भेजें')}
                 </button>
               </div>

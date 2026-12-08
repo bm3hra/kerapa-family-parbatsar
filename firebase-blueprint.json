@@ -73,6 +73,8 @@
         "spouseId": { "type": "string", "maxLength": 128 },
         "childrenNames": { "type": "array" },
         "birthYear": { "type": "string", "maxLength": 16 },
+        "birthDate": { "type": "string", "maxLength": 32 },
+        "marriageAnniversary": { "type": "string", "maxLength": 32 },
         "deathYear": { "type": "string", "maxLength": 16 },
         "isLiving": { "type": "boolean" },
         "isMinor": { "type": "boolean" },

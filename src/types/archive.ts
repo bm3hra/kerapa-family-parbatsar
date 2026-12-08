@@ -41,6 +41,8 @@ export interface FamilyMember {
   spouseName?: string;
   childrenNames?: string[];
   birthYear?: string;
+  birthDate?: string;
+  marriageAnniversary?: string;
   deathYear?: string;
   isLiving: boolean;
   isMinor: boolean;

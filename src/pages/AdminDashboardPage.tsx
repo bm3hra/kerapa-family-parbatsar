@@ -117,6 +117,8 @@ export function AdminDashboardPage() {
   const [mSpouseId, setMSpouseId] = useState('');
   const [mChildrenStr, setMChildrenStr] = useState('');
   const [mBirthYear, setMBirthYear] = useState('');
+  const [mBirthDate, setMBirthDate] = useState('');
+  const [mMarriageAnniversary, setMMarriageAnniversary] = useState('');
   const [mDeathYear, setMDeathYear] = useState('');
   const [mCity, setMCity] = useState('Parbatsar');
   const [mState, setMState] = useState('Rajasthan');
@@ -197,6 +199,8 @@ export function AdminDashboardPage() {
     setMSpouseId(m.spouseId || '');
     setMChildrenStr((m.childrenNames || []).join(', '));
     setMBirthYear(m.birthYear || '');
+    setMBirthDate(m.birthDate || '');
+    setMMarriageAnniversary(m.marriageAnniversary || '');
     setMDeathYear(m.deathYear || '');
     setMCity(m.city || '');
     setMState(m.state || 'Rajasthan');
@@ -221,6 +225,8 @@ export function AdminDashboardPage() {
     setMSpouseId('');
     setMChildrenStr('');
     setMBirthYear('');
+    setMBirthDate('');
+    setMMarriageAnniversary('');
     setMDeathYear('');
     setMEducation('');
     setMProfession('');
@@ -272,6 +278,8 @@ export function AdminDashboardPage() {
         spouseName: spouse?.fullName,
         childrenNames: childrenNames.length > 0 ? childrenNames : undefined,
         birthYear: mBirthYear.trim() || undefined,
+        birthDate: mBirthDate.trim() || undefined,
+        marriageAnniversary: mMarriageAnniversary.trim() || undefined,
         deathYear: mDeathYear.trim() || undefined,
         isLiving: !mDeathYear.trim(),
         isMinor: mMinor,
@@ -415,12 +423,12 @@ export function AdminDashboardPage() {
           subtitleHi="नए पृष्ठ बनाने, चित्र-वीडियो जोड़ने, वंशावली संपादन और बैकअप प्रबंधन के लिए गूगल खाते से साइन इन करें।"
         />
         <div className="max-w-lg mx-auto px-6 py-16 text-center space-y-5">
-          <div className="bg-white border border-[#D6DFEE] rounded-xl p-8 space-y-5">
-            <Shield className="w-10 h-10 text-[#1D44B8] mx-auto" strokeWidth={1.5} />
+          <div className="bg-white border border-[#DDD5EE] rounded-xl p-8 space-y-5">
+            <Shield className="w-10 h-10 text-[#240E4E] mx-auto" strokeWidth={1.5} />
             <h2 className="font-serif text-2xl font-semibold">
               {t('Secure Family Authentication', 'सुरक्षित परिवार प्रमाणीकरण')}
             </h2>
-            <p className="text-sm text-[#4B5563] leading-relaxed">
+            <p className="text-sm text-[#52466B] leading-relaxed">
               {t(
                 'Role-based access protects custom page publishing, media uploads, family lineage, gotra edits, and private contact details.',
                 'भूमिका-आधारित सुरक्षा नए पृष्ठ, मीडिया अपलोड, पारिवारिक वंशावली और निजी संपर्क विवरण की रक्षा करती है।',
@@ -429,7 +437,7 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="px-6 py-3 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70]"
+              className="px-6 py-3 bg-[#240E4E] text-[#FFE956] text-sm font-medium rounded-lg hover:bg-[#35176E]"
             >
               {t('Sign In with Google', 'गूगल से साइन इन करें')}
             </button>
@@ -452,23 +460,23 @@ export function AdminDashboardPage() {
           subtitleHi={`${user.displayName || user.email} के रूप में लॉगिन। आपके द्वारा जोड़े गए विवरण एडमिन स्वीकृति के लिए भेजे जाते हैं।`}
         />
         <div className="max-w-4xl mx-auto px-6 py-12 space-y-6">
-          <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3">
+          <div className="bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-3">
             <h2 className="font-serif text-2xl font-semibold">
               {t('Your Submitted Records', 'आपके द्वारा भेजे गए विवरण')}
             </h2>
             {myPendingMembers.length === 0 ? (
-              <p className="text-sm text-[#4B5563]">
+              <p className="text-sm text-[#52466B]">
                 {t(
                   'You have not submitted any new member profiles yet. Visit the Family Members directory, Photo Gallery, or Video Gallery to contribute.',
                   'आपने अभी तक कोई नया सदस्य विवरण नहीं भेजा है। योगदान देने हेतु सदस्य निर्देशिका या चित्र संग्रह पर जाएं।',
                 )}
               </p>
             ) : (
-              <div className="divide-y divide-[#D6DFEE]">
+              <div className="divide-y divide-[#DDD5EE]">
                 {myPendingMembers.map((m) => (
                   <div key={m.id} className="py-3 flex items-center justify-between">
                     <span className="font-medium">{t(m.fullName, m.fullNameHi)}</span>
-                    <span className="text-xs text-[#1D44B8] uppercase">{m.status}</span>
+                    <span className="text-xs text-[#240E4E] uppercase">{m.status}</span>
                   </div>
                 ))}
               </div>
@@ -557,9 +565,9 @@ export function AdminDashboardPage() {
                   setBusy(false);
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-[#C9D4EA] text-xs font-medium rounded-lg hover:bg-[#EEF2FA]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-[#CFC3E6] text-xs font-medium rounded-lg hover:bg-[#EFEBF8]"
             >
-              <Trash2 className="w-3.5 h-3.5 text-[#1D44B8]" />
+              <Trash2 className="w-3.5 h-3.5 text-[#240E4E]" />
               <span>{t('Clear Demo Records', 'नमूना डेटा हटाएं')}</span>
             </button>
           </div>
@@ -577,15 +585,15 @@ export function AdminDashboardPage() {
         )}
 
         {/* Quick-Add Command Bar */}
-        <div className="bg-[#EEF2FA] border border-[#D6DFEE] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1D44B8]">
+        <div className="bg-[#EFEBF8] border border-[#DDD5EE] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#240E4E]">
             {t('Quick Add Anything', 'त्वरित जोड़ें')}
           </div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => switchTab('pages')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#1D44B8] text-white text-xs font-medium rounded-lg hover:bg-[#0D1E70]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#240E4E] text-[#FFE956] text-xs font-medium rounded-lg hover:bg-[#35176E]"
             >
               <FilePlus2 className="w-3.5 h-3.5" />
               <span>{t('+ New Page', '+ नया पृष्ठ')}</span>
@@ -597,9 +605,9 @@ export function AdminDashboardPage() {
                 setMediaTabKey((k) => k + 1);
                 switchTab('media');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#C9D4EA] text-[#111827] text-xs font-medium rounded-lg hover:border-[#1D44B8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#CFC3E6] text-[#1A1030] text-xs font-medium rounded-lg hover:border-[#240E4E]"
             >
-              <ImageIcon className="w-3.5 h-3.5 text-[#1D44B8]" />
+              <ImageIcon className="w-3.5 h-3.5 text-[#240E4E]" />
               <span>{t('+ Add Image', '+ नया चित्र')}</span>
             </button>
             <button
@@ -609,9 +617,9 @@ export function AdminDashboardPage() {
                 setMediaTabKey((k) => k + 1);
                 switchTab('media');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#C9D4EA] text-[#111827] text-xs font-medium rounded-lg hover:border-[#1D44B8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#CFC3E6] text-[#1A1030] text-xs font-medium rounded-lg hover:border-[#240E4E]"
             >
-              <Film className="w-3.5 h-3.5 text-[#1D44B8]" />
+              <Film className="w-3.5 h-3.5 text-[#240E4E]" />
               <span>{t('+ Add Video', '+ नया वीडियो')}</span>
             </button>
             <button
@@ -620,24 +628,24 @@ export function AdminDashboardPage() {
                 resetMemberForm();
                 switchTab('members');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#C9D4EA] text-[#111827] text-xs font-medium rounded-lg hover:border-[#1D44B8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#CFC3E6] text-[#1A1030] text-xs font-medium rounded-lg hover:border-[#240E4E]"
             >
-              <UserPlus className="w-3.5 h-3.5 text-[#1D44B8]" />
+              <UserPlus className="w-3.5 h-3.5 text-[#240E4E]" />
               <span>{t('+ Add Member', '+ नया सदस्य')}</span>
             </button>
             <button
               type="button"
               onClick={() => switchTab('community')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#C9D4EA] text-[#111827] text-xs font-medium rounded-lg hover:border-[#1D44B8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#CFC3E6] text-[#1A1030] text-xs font-medium rounded-lg hover:border-[#240E4E]"
             >
-              <Calendar className="w-3.5 h-3.5 text-[#1D44B8]" />
+              <Calendar className="w-3.5 h-3.5 text-[#240E4E]" />
               <span>{t('+ Event / Tribute', '+ कार्यक्रम / श्रद्धांजलि')}</span>
             </button>
           </div>
         </div>
 
         {/* Tab Bar */}
-        <div className="flex flex-wrap gap-2 border-b border-[#D6DFEE] pb-4">
+        <div className="flex flex-wrap gap-2 border-b border-[#DDD5EE] pb-4">
           {([
             ['pages', t(`New Pages (${customPages.length})`, `नए पृष्ठ (${customPages.length})`)],
             ['media', t(`Images & Videos (${media.length})`, `चित्र एवं वीडियो (${media.length})`)],
@@ -652,10 +660,10 @@ export function AdminDashboardPage() {
               key={key}
               type="button"
               onClick={() => switchTab(key)}
-              className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors ${
+              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-all cursor-pointer ${
                 activeTab === key
-                  ? 'bg-[#1D44B8] text-white'
-                  : 'bg-white border border-[#D6DFEE] text-[#4B5563] hover:text-[#111827]'
+                  ? 'bg-[#240E4E] text-[#FFE956] border-[#240E4E] shadow-xs'
+                  : 'bg-white border-[#DDD5EE] text-[#52466B] hover:border-[#240E4E] hover:bg-[#FFF9D6] hover:text-[#240E4E]'
               }`}
             >
               {label}
@@ -685,34 +693,34 @@ export function AdminDashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <form
               onSubmit={handleSaveMember}
-              className="lg:col-span-5 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4 h-fit"
+              className="lg:col-span-5 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-4 h-fit"
             >
-              <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+              <div className="flex items-center justify-between border-b border-[#DDD5EE] pb-3">
                 <h2 className="font-serif text-2xl font-bold">
                   {editingMemberId
                     ? t('Edit Family Member', 'सदस्य संपादित करें')
                     : t('Add Family Member', 'नया सदस्य जोड़ें')}
                 </h2>
                 {editingMemberId && (
-                  <button type="button" onClick={resetMemberForm} className="text-xs text-[#1D44B8] underline">
+                  <button type="button" onClick={resetMemberForm} className="text-xs text-[#240E4E] underline">
                     {t('+ New', '+ नया')}
                   </button>
                 )}
               </div>
 
               {/* Member Portrait Upload / URL */}
-              <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-2.5">
+              <div className="p-3.5 rounded-xl bg-[#F7F5FB] border border-[#DDD5EE] space-y-2.5">
                 <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-lg overflow-hidden border border-[#C9D4EA] bg-white shrink-0 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-lg overflow-hidden border border-[#CFC3E6] bg-white shrink-0 flex items-center justify-center">
                     {mPhotoUrl ? (
                       <HeritageImage src={mPhotoUrl} alt={mFullName || 'Portrait'} className="w-full h-full object-cover" />
                     ) : (
-                      <ImageIcon className="w-6 h-6 text-[#B8921D]" />
+                      <ImageIcon className="w-6 h-6 text-[#8A6D00]" />
                     )}
                   </div>
                   <div className="space-y-1.5 flex-1">
                     <div className="flex flex-wrap gap-2">
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1D44B8] text-white text-xs font-medium rounded-lg cursor-pointer hover:bg-[#0D1E70]">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#240E4E] text-[#FFE956] text-xs font-medium rounded-lg cursor-pointer hover:bg-[#35176E]">
                         <Upload className="w-3.5 h-3.5" />
                         <span>
                           {uploadingMemberPhoto
@@ -735,7 +743,7 @@ export function AdminDashboardPage() {
                       value={mPhotoUrl}
                       onChange={(e) => setMPhotoUrl(e.target.value)}
                       placeholder={t('Or paste photo URL / asset path', 'या फोटो URL पेस्ट करें')}
-                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                     />
                   </div>
                 </div>
@@ -746,19 +754,19 @@ export function AdminDashboardPage() {
                 value={mFullName}
                 onChange={(e) => setMFullName(e.target.value)}
                 placeholder={t('Full Name (English) *', 'पूरा नाम (अंग्रेज़ी) *')}
-                className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <input
                 value={mFullNameHi}
                 onChange={(e) => setMFullNameHi(e.target.value)}
                 placeholder={t('Full Name (Hindi)', 'पूरा नाम (हिन्दी)')}
-                className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <div className="grid grid-cols-3 gap-2">
                 <select
                   value={mGender}
                   onChange={(e) => setMGender(e.target.value as 'male' | 'female' | 'other')}
-                  className="px-2 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-2 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 >
                   <option value="male">{t('Male', 'पुरुष')}</option>
                   <option value="female">{t('Female', 'महिला')}</option>
@@ -771,12 +779,12 @@ export function AdminDashboardPage() {
                   value={mGeneration}
                   onChange={(e) => setMGeneration(Number(e.target.value))}
                   placeholder="Gen"
-                  className="px-2 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-2 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <select
                   value={mBranchId}
                   onChange={(e) => setMBranchId(e.target.value)}
-                  className="px-2 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-2 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 >
                   {branches.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -787,13 +795,13 @@ export function AdminDashboardPage() {
               </div>
 
               <div className="space-y-2 pt-1">
-                <label className="block text-xs font-medium text-[#4B5563]">
+                <label className="block text-xs font-medium text-[#52466B]">
                   {t('Link Tree Relationships (Father / Mother / Spouse)', 'वंशावली संबंध जोड़ें')}
                 </label>
                 <select
                   value={mFatherId}
                   onChange={(e) => setMFatherId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 >
                   <option value="">{t('— Select Father (Optional) —', '— पिता चुनें —')}</option>
                   {members.map((x) => (
@@ -805,7 +813,7 @@ export function AdminDashboardPage() {
                 <select
                   value={mMotherId}
                   onChange={(e) => setMMotherId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 >
                   <option value="">{t('— Select Mother (Optional) —', '— माता चुनें —')}</option>
                   {members.map((x) => (
@@ -817,7 +825,7 @@ export function AdminDashboardPage() {
                 <select
                   value={mSpouseId}
                   onChange={(e) => setMSpouseId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 >
                   <option value="">{t('— Select Spouse (Optional) —', '— जीवनसाथी चुनें —')}</option>
                   {members.map((x) => (
@@ -830,46 +838,68 @@ export function AdminDashboardPage() {
                   value={mChildrenStr}
                   onChange={(e) => setMChildrenStr(e.target.value)}
                   placeholder={t('Children Names (comma separated)', 'संतानों के नाम (अल्पविराम से)')}
-                  className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="w-full px-3 py-2 text-xs bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-[11px] font-medium text-[#52466B] mb-1">
+                    {t('Birthday (Date of Birth)', 'जन्मदिन (जन्म तिथि)')}
+                  </label>
+                  <input
+                    type="date"
+                    value={mBirthDate}
+                    onChange={(e) => setMBirthDate(e.target.value)}
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-[#52466B] mb-1">
+                    {t('Marriage Anniversary', 'विवाह वर्षगाँठ')}
+                  </label>
+                  <input
+                    type="date"
+                    value={mMarriageAnniversary}
+                    onChange={(e) => setMMarriageAnniversary(e.target.value)}
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
+                  />
+                </div>
                 <input
                   value={mBirthYear}
                   onChange={(e) => setMBirthYear(e.target.value)}
-                  placeholder={t('Birth Year', 'जन्म वर्ष')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  placeholder={t('Birth Year (Optional)', 'जन्म वर्ष')}
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={mDeathYear}
                   onChange={(e) => setMDeathYear(e.target.value)}
                   placeholder={t('Death Year (if any)', 'निधन वर्ष')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={mCity}
                   onChange={(e) => setMCity(e.target.value)}
                   placeholder={t('Current City', 'शहर')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={mState}
                   onChange={(e) => setMState(e.target.value)}
                   placeholder={t('State', 'राज्य')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={mNativeVillage}
                   onChange={(e) => setMNativeVillage(e.target.value)}
                   placeholder={t('Native Village / Town', 'मूल गांव / कस्बा')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={mCountry}
                   onChange={(e) => setMCountry(e.target.value)}
                   placeholder={t('Country', 'देश')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
               </div>
 
@@ -878,13 +908,13 @@ export function AdminDashboardPage() {
                   value={mProfession}
                   onChange={(e) => setMProfession(e.target.value)}
                   placeholder={t('Profession / Occupation', 'व्यवसाय')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={mEducation}
                   onChange={(e) => setMEducation(e.target.value)}
                   placeholder={t('Education', 'शिक्षा')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
               </div>
 
@@ -893,14 +923,14 @@ export function AdminDashboardPage() {
                 value={mBio}
                 onChange={(e) => setMBio(e.target.value)}
                 placeholder={t('Short biography (English)', 'संक्षिप्त परिचय (अंग्रेज़ी)')}
-                className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <textarea
                 rows={2}
                 value={mBioHi}
                 onChange={(e) => setMBioHi(e.target.value)}
                 placeholder={t('Short biography (Hindi)', 'संक्षिप्त परिचय (हिन्दी)')}
-                className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
 
               <div className="flex flex-wrap gap-4 text-xs">
@@ -917,32 +947,32 @@ export function AdminDashboardPage() {
               <button
                 type="submit"
                 disabled={busy || uploadingMemberPhoto}
-                className="w-full py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70] disabled:opacity-60"
+                className="w-full py-2.5 bg-[#240E4E] text-[#FFE956] text-sm font-medium rounded-lg hover:bg-[#35176E] disabled:opacity-60"
               >
                 {editingMemberId ? t('Update Member', 'अद्यतन करें') : t('Save Member', 'सुरक्षित करें')}
               </button>
             </form>
 
-            <div className="lg:col-span-7 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4">
+            <div className="lg:col-span-7 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-serif text-2xl font-bold">
                   {t(`All Directory Records (${filteredMembers.length})`, `सभी सदस्य अभिलेख (${filteredMembers.length})`)}
                 </h2>
                 <div className="relative min-w-[210px]">
-                  <Search className="w-4 h-4 text-[#4B5563] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#52466B] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     value={memberSearch}
                     onChange={(e) => setMemberSearch(e.target.value)}
                     placeholder={t('Search member…', 'सदस्य खोजें…')}
-                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
               </div>
-              <div className="divide-y divide-[#D6DFEE] max-h-[680px] overflow-y-auto">
+              <div className="divide-y divide-[#DDD5EE] max-h-[680px] overflow-y-auto">
                 {filteredMembers.map((m) => (
                   <div key={m.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#D6DFEE] bg-[#EEF2FA] shrink-0 flex items-center justify-center text-xs font-serif font-bold text-[#1D44B8]">
+                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#DDD5EE] bg-[#EFEBF8] shrink-0 flex items-center justify-center text-xs font-serif font-bold text-[#240E4E]">
                         {m.photoUrl ? (
                           <HeritageImage src={m.photoUrl} alt={m.fullName} className="w-full h-full object-cover" />
                         ) : (
@@ -950,12 +980,14 @@ export function AdminDashboardPage() {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-medium text-sm text-[#111827] truncate">
+                        <p className="font-medium text-sm text-[#1A1030] truncate">
                           {t(m.fullName, m.fullNameHi)}
                         </p>
-                        <p className="text-xs text-[#4B5563] truncate">
+                        <p className="text-xs text-[#52466B] truncate">
                           Gen {m.generation} · {m.city || m.nativeVillage} ·{' '}
                           {m.isDemoData ? 'DEMO' : m.isVerified ? 'Verified' : 'Unverified'}
+                          {m.birthDate ? ` · 🎂 ${m.birthDate}` : ''}
+                          {m.marriageAnniversary ? ` · 💍 ${m.marriageAnniversary}` : ''}
                         </p>
                       </div>
                     </div>
@@ -963,7 +995,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => loadMemberForEdit(m)}
-                        className="p-1.5 rounded border border-[#C9D4EA] hover:bg-[#EEF2FA]"
+                        className="p-1.5 rounded border border-[#CFC3E6] hover:bg-[#EFEBF8]"
                         aria-label="Edit member"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -991,15 +1023,15 @@ export function AdminDashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <form
               onSubmit={handleSaveBranch}
-              className="lg:col-span-5 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3.5 h-fit"
+              className="lg:col-span-5 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-3.5 h-fit"
             >
-              <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+              <div className="flex items-center justify-between border-b border-[#DDD5EE] pb-3">
                 <h2 className="font-serif text-2xl font-bold inline-flex items-center gap-2">
-                  <GitBranch className="w-5 h-5 text-[#1D44B8]" />
+                  <GitBranch className="w-5 h-5 text-[#240E4E]" />
                   <span>{bId ? t('Edit Family Branch', 'शाखा संपादित करें') : t('Create Family Branch', 'नई शाखा जोड़ें')}</span>
                 </h2>
                 {bId && (
-                  <button type="button" onClick={resetBranchForm} className="text-xs text-[#1D44B8] underline">
+                  <button type="button" onClick={resetBranchForm} className="text-xs text-[#240E4E] underline">
                     {t('+ New', '+ नई')}
                   </button>
                 )}
@@ -1009,26 +1041,26 @@ export function AdminDashboardPage() {
                 value={bName}
                 onChange={(e) => setBName(e.target.value)}
                 placeholder={t('Branch Name (English) *', 'शाखा का नाम (अंग्रेज़ी) *')}
-                className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <input
                 value={bNameHi}
                 onChange={(e) => setBNameHi(e.target.value)}
                 placeholder={t('Branch Name (Hindi)', 'शाखा का नाम (हिन्दी)')}
-                className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
                   value={bPatriarch}
                   onChange={(e) => setBPatriarch(e.target.value)}
                   placeholder={t('Patriarch / Elder (EN)', 'शाखा प्रमुख (अंग्रेज़ी)')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={bPatriarchHi}
                   onChange={(e) => setBPatriarchHi(e.target.value)}
                   placeholder={t('Patriarch / Elder (HI)', 'शाखा प्रमुख (हिन्दी)')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -1036,7 +1068,7 @@ export function AdminDashboardPage() {
                   value={bOrigin}
                   onChange={(e) => setBOrigin(e.target.value)}
                   placeholder={t('Origin Place', 'मूल स्थान')}
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   type="number"
@@ -1044,7 +1076,7 @@ export function AdminDashboardPage() {
                   value={bOrder}
                   onChange={(e) => setBOrder(Number(e.target.value))}
                   placeholder="Order"
-                  className="px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                 />
               </div>
               <textarea
@@ -1052,39 +1084,39 @@ export function AdminDashboardPage() {
                 value={bDesc}
                 onChange={(e) => setBDesc(e.target.value)}
                 placeholder={t('Description (English)', 'विवरण (अंग्रेज़ी)')}
-                className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <textarea
                 rows={2}
                 value={bDescHi}
                 onChange={(e) => setBDescHi(e.target.value)}
                 placeholder={t('Description (Hindi)', 'विवरण (हिन्दी)')}
-                className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                className="w-full px-3 py-2 text-xs bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70]"
+                className="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#240E4E] text-[#FFE956] text-sm font-medium rounded-lg hover:bg-[#35176E]"
               >
                 <Plus className="w-4 h-4" />
                 <span>{bId ? t('Update Branch', 'शाखा अद्यतन करें') : t('Save Branch', 'शाखा सुरक्षित करें')}</span>
               </button>
             </form>
 
-            <div className="lg:col-span-7 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-3">
+            <div className="lg:col-span-7 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-3">
               <h2 className="font-serif text-2xl font-bold">{t('Existing Branches', 'वर्तमान शाखाएँ')}</h2>
-              <div className="divide-y divide-[#D6DFEE]">
+              <div className="divide-y divide-[#DDD5EE]">
                 {branches.map((b) => (
                   <div key={b.id} className="py-3 flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-medium text-sm text-[#111827]">{t(b.name, b.nameHi)}</p>
-                      <p className="text-xs text-[#4B5563]">{b.originPlace}</p>
+                      <p className="font-medium text-sm text-[#1A1030]">{t(b.name, b.nameHi)}</p>
+                      <p className="text-xs text-[#52466B]">{b.originPlace}</p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => loadBranchForEdit(b)}
-                        className="p-1.5 rounded border border-[#C9D4EA] hover:bg-[#EEF2FA]"
+                        className="p-1.5 rounded border border-[#CFC3E6] hover:bg-[#EFEBF8]"
                         title={t('Edit Branch', 'संपादित करें')}
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -1108,7 +1140,7 @@ export function AdminDashboardPage() {
 
         {/* Heritage & Gotra Editor Tab (Now with Dynamic Entries Editor) */}
         {activeTab === 'heritage' && (
-          <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 md:p-8 space-y-6">
+          <div className="bg-white border border-[#DDD5EE] rounded-xl p-6 md:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 {(['gotra', 'history', 'parbatsar', 'about'] as const).map((k) => (
@@ -1116,16 +1148,18 @@ export function AdminDashboardPage() {
                     key={k}
                     type="button"
                     onClick={() => loadHeritageFields(k)}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border capitalize ${
-                      hKey === k ? 'bg-[#1D44B8] text-white border-[#1D44B8]' : 'bg-[#F8FAFC] border-[#C9D4EA]'
+                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border capitalize transition-all cursor-pointer ${
+                      hKey === k
+                        ? 'bg-[#240E4E] text-[#FFE956] border-[#240E4E] shadow-xs'
+                        : 'bg-[#F7F5FB] border-[#CFC3E6] text-[#52466B] hover:border-[#240E4E] hover:bg-[#FFF9D6] hover:text-[#240E4E]'
                     }`}
                   >
                     {k}
                   </button>
                 ))}
               </div>
-              <span className="text-xs text-[#4B5563] inline-flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-[#B8921D]" />
+              <span className="text-xs text-[#52466B] inline-flex items-center gap-1.5">
+                <BookOpen className="w-4 h-4 text-[#8A6D00]" />
                 {t('Edit core heritage pages & chapters', 'मुख्य इतिहास व गोत्र पृष्ठ संपादित करें')}
               </span>
             </div>
@@ -1133,64 +1167,64 @@ export function AdminDashboardPage() {
             <form onSubmit={handleSaveHeritage} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">Title (English)</label>
+                  <label className="block text-xs font-medium text-[#52466B] mb-1">Title (English)</label>
                   <input
                     required
                     value={hTitle}
                     onChange={(e) => setHTitle(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">Title (Hindi)</label>
+                  <label className="block text-xs font-medium text-[#52466B] mb-1">Title (Hindi)</label>
                   <input
                     value={hTitleHi}
                     onChange={(e) => setHTitleHi(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">Subtitle (English)</label>
+                  <label className="block text-xs font-medium text-[#52466B] mb-1">Subtitle (English)</label>
                   <input
                     value={hSubtitle}
                     onChange={(e) => setHSubtitle(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">Subtitle (Hindi)</label>
+                  <label className="block text-xs font-medium text-[#52466B] mb-1">Subtitle (Hindi)</label>
                   <input
                     value={hSubtitleHi}
                     onChange={(e) => setHSubtitleHi(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
               </div>
 
               {hKey === 'gotra' && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#EEF2FA] p-4 rounded-xl border border-[#D6DFEE]">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#EFEBF8] p-4 rounded-xl border border-[#DDD5EE]">
                   <div>
-                    <label className="block text-xs font-medium text-[#4B5563] mb-1">Verified Gotra Name</label>
+                    <label className="block text-xs font-medium text-[#52466B] mb-1">Verified Gotra Name</label>
                     <input
                       value={hGotra}
                       onChange={(e) => setHGotra(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#4B5563] mb-1">Kuldevta</label>
+                    <label className="block text-xs font-medium text-[#52466B] mb-1">Kuldevta</label>
                     <input
                       value={hKuldevta}
                       onChange={(e) => setHKuldevta(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#4B5563] mb-1">Kuldevi</label>
+                    <label className="block text-xs font-medium text-[#52466B] mb-1">Kuldevi</label>
                     <input
                       value={hKuldevi}
                       onChange={(e) => setHKuldevi(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#C9D4EA] rounded-lg"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#CFC3E6] rounded-lg"
                     />
                   </div>
                 </div>
@@ -1198,29 +1232,29 @@ export function AdminDashboardPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">Summary (English)</label>
+                  <label className="block text-xs font-medium text-[#52466B] mb-1">Summary (English)</label>
                   <textarea
                     rows={4}
                     value={hSummary}
                     onChange={(e) => setHSummary(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#4B5563] mb-1">Summary (Hindi)</label>
+                  <label className="block text-xs font-medium text-[#52466B] mb-1">Summary (Hindi)</label>
                   <textarea
                     rows={4}
                     value={hSummaryHi}
                     onChange={(e) => setHSummaryHi(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
                   />
                 </div>
               </div>
 
               {/* Structured Chapters / Entries Editor */}
-              <div className="space-y-3 pt-2 border-t border-[#D6DFEE]">
+              <div className="space-y-3 pt-2 border-t border-[#DDD5EE]">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif text-lg font-bold text-[#111827]">
+                  <h3 className="font-serif text-lg font-bold text-[#1A1030]">
                     {t(`Timeline / Section Entries (${hEntries.length}/25)`, `अध्याय / प्रविष्टियां (${hEntries.length}/25)`)}
                   </h3>
                   <button
@@ -1240,7 +1274,7 @@ export function AdminDashboardPage() {
                         },
                       ]);
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EEF2FA] border border-[#C9D4EA] text-xs font-medium text-[#1D44B8] rounded-lg hover:bg-[#E2E9F7]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EFEBF8] border border-[#CFC3E6] text-xs font-medium text-[#240E4E] rounded-lg hover:bg-[#E6DFF5]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{t('Add Chapter / Entry', 'नया अध्याय जोड़ें')}</span>
@@ -1248,9 +1282,9 @@ export function AdminDashboardPage() {
                 </div>
 
                 {hEntries.map((entry, idx) => (
-                  <div key={entry.id} className="p-4 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-2.5">
+                  <div key={entry.id} className="p-4 rounded-xl bg-[#F7F5FB] border border-[#DDD5EE] space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#1D44B8]">
+                      <span className="text-xs font-semibold text-[#240E4E]">
                         {t(`Entry #${idx + 1}`, `अध्याय #${idx + 1}`)}
                       </span>
                       <button
@@ -1271,7 +1305,7 @@ export function AdminDashboardPage() {
                           )
                         }
                         placeholder={t('Era / Label (e.g. 1950s)', 'कालखंड / लेबल')}
-                        className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                        className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                       />
                       <input
                         value={entry.title}
@@ -1281,7 +1315,7 @@ export function AdminDashboardPage() {
                           )
                         }
                         placeholder={t('Heading (English)', 'शीर्षक (अंग्रेज़ी)')}
-                        className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                        className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                       />
                       <input
                         value={entry.titleHi}
@@ -1291,7 +1325,7 @@ export function AdminDashboardPage() {
                           )
                         }
                         placeholder={t('Heading (Hindi)', 'शीर्षक (हिन्दी)')}
-                        className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                        className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                       />
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -1304,7 +1338,7 @@ export function AdminDashboardPage() {
                           )
                         }
                         placeholder={t('Details (English)', 'विवरण (अंग्रेज़ी)')}
-                        className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                        className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                       />
                       <textarea
                         rows={2}
@@ -1315,7 +1349,7 @@ export function AdminDashboardPage() {
                           )
                         }
                         placeholder={t('Details (Hindi)', 'विवरण (हिन्दी)')}
-                        className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                        className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                       />
                     </div>
                   </div>
@@ -1331,7 +1365,7 @@ export function AdminDashboardPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-6 py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70]"
+                  className="px-6 py-2.5 bg-[#240E4E] text-[#FFE956] text-sm font-medium rounded-lg hover:bg-[#35176E]"
                 >
                   {t('Save Heritage Section', 'विवरण सुरक्षित करें')}
                 </button>
@@ -1343,21 +1377,21 @@ export function AdminDashboardPage() {
         {/* Approvals Tab */}
         {activeTab === 'approvals' && (
           <div className="space-y-6">
-            <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4">
+            <div className="bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-4">
               <h2 className="font-serif text-2xl font-bold">
                 {t('Pending Approval Queue', 'स्वीकृति हेतु लंबित प्रविष्टियां')}
               </h2>
 
               {totalPending === 0 ? (
-                <p className="text-sm text-[#4B5563]">
+                <p className="text-sm text-[#52466B]">
                   {t('All submitted member profiles, media, events, and tributes are reviewed.', 'कोई लंबित प्रविष्टि नहीं है।')}
                 </p>
               ) : (
-                <div className="divide-y divide-[#D6DFEE]">
+                <div className="divide-y divide-[#DDD5EE]">
                   {pendingMembers.map((m) => (
                     <div key={m.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs text-[#1D44B8] font-semibold">Member Profile</p>
+                        <p className="text-xs text-[#240E4E] font-semibold">Member Profile</p>
                         <p className="font-medium">{t(m.fullName, m.fullNameHi)}</p>
                       </div>
                       <div className="flex gap-2">
@@ -1382,7 +1416,7 @@ export function AdminDashboardPage() {
                   {pendingMedia.map((item) => (
                     <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs text-[#B8921D] font-semibold">Media ({item.mediaType})</p>
+                        <p className="text-xs text-[#8A6D00] font-semibold">Media ({item.mediaType})</p>
                         <p className="font-medium">{t(item.title, item.titleHi)}</p>
                       </div>
                       <div className="flex gap-2">
@@ -1406,7 +1440,7 @@ export function AdminDashboardPage() {
                   {pendingEvents.map((ev) => (
                     <div key={ev.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs text-[#1D44B8] font-semibold">Event</p>
+                        <p className="text-xs text-[#240E4E] font-semibold">Event</p>
                         <p className="font-medium">{t(ev.title, ev.titleHi)}</p>
                       </div>
                       <div className="flex gap-2">
@@ -1430,7 +1464,7 @@ export function AdminDashboardPage() {
                   {pendingTributes.map((tr) => (
                     <div key={tr.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs text-[#1D44B8] font-semibold">Tribute</p>
+                        <p className="text-xs text-[#240E4E] font-semibold">Tribute</p>
                         <p className="font-medium">{t(tr.honoreeName, tr.honoreeNameHi)}</p>
                       </div>
                       <div className="flex gap-2">
@@ -1460,11 +1494,11 @@ export function AdminDashboardPage() {
         {/* Backup, Export, Restore & Inquiries Tab */}
         {activeTab === 'backup' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-6 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-5">
+            <div className="lg:col-span-6 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-5">
               <h2 className="font-serif text-2xl font-bold">
                 {t('Archive Backup, Export & Restore', 'बैकअप, निर्यात एवं पुनर्स्थापना')}
               </h2>
-              <p className="text-sm text-[#4B5563] leading-relaxed">
+              <p className="text-sm text-[#52466B] leading-relaxed">
                 {t(
                   'Download the complete Kerapa Family archive — including custom pages, images, videos, members, branches, events, and tributes — as JSON or export the family tree directory as CSV.',
                   'संपूर्ण केरापा परिवार अभिलेख (नए पृष्ठ, चित्र, वीडियो, सदस्य, शाखाएँ और इतिहास सहित) JSON बैकअप के रूप में सुरक्षित रखें।',
@@ -1481,7 +1515,7 @@ export function AdminDashboardPage() {
                       'application/json',
                     )
                   }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#240E4E] text-[#FFE956] text-sm font-medium rounded-lg hover:bg-[#35176E]"
                 >
                   <Download className="w-4 h-4" />
                   <span>{t('Export Full JSON Backup', 'पूर्ण JSON बैकअप डाउनलोड करें')}</span>
@@ -1495,42 +1529,42 @@ export function AdminDashboardPage() {
                       'text/csv',
                     )
                   }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#EEF2FA] border border-[#C9D4EA] text-[#111827] text-sm font-medium rounded-lg hover:bg-[#E2E9F7]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#EFEBF8] border border-[#CFC3E6] text-[#1A1030] text-sm font-medium rounded-lg hover:bg-[#E6DFF5]"
                 >
                   <Download className="w-4 h-4" />
                   <span>{t('Export Members CSV', 'सदस्य CSV निर्यात करें')}</span>
                 </button>
               </div>
 
-              <div className="pt-4 border-t border-[#D6DFEE] space-y-2">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1D44B8]">
+              <div className="pt-4 border-t border-[#DDD5EE] space-y-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#240E4E]">
                   {t('Restore Archive from JSON Backup', 'JSON बैकअप से पुनर्स्थापित करें')}
                 </label>
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#C9D4EA] rounded-lg text-sm cursor-pointer hover:bg-[#F8FAFC]">
-                  <Upload className="w-4 h-4 text-[#1D44B8]" />
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#CFC3E6] rounded-lg text-sm cursor-pointer hover:bg-[#F7F5FB]">
+                  <Upload className="w-4 h-4 text-[#240E4E]" />
                   <span>{t('Select Backup JSON File', 'बैकअप फ़ाइल चुनें')}</span>
                   <input type="file" accept=".json,application/json" onChange={handleRestoreFile} className="hidden" />
                 </label>
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4">
+            <div className="lg:col-span-6 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-4">
               <h2 className="font-serif text-2xl font-bold">
                 {t(`Family Contact Inquiries (${inquiries.length})`, `पारिवारिक संदेश (${inquiries.length})`)}
               </h2>
               {inquiries.length === 0 ? (
-                <p className="text-sm text-[#4B5563]">
+                <p className="text-sm text-[#52466B]">
                   {t('No private contact inquiries received yet.', 'अभी कोई संदेश प्राप्त नहीं हुआ है।')}
                 </p>
               ) : (
-                <div className="divide-y divide-[#D6DFEE] max-h-[420px] overflow-y-auto">
+                <div className="divide-y divide-[#DDD5EE] max-h-[420px] overflow-y-auto">
                   {inquiries.map((inq) => (
                     <div key={inq.id} className="py-3 space-y-1">
-                      <p className="text-xs text-[#1D44B8] font-semibold">
+                      <p className="text-xs text-[#240E4E] font-semibold">
                         {inq.senderName} {inq.senderCity ? `· ${inq.senderCity}` : ''}
                       </p>
-                      <p className="font-medium text-sm text-[#111827]">{inq.subject}</p>
-                      <p className="text-xs text-[#4B5563]">{inq.message}</p>
+                      <p className="font-medium text-sm text-[#1A1030]">{inq.subject}</p>
+                      <p className="text-xs text-[#52466B]">{inq.message}</p>
                     </div>
                   ))}
                 </div>

@@ -247,14 +247,14 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
       {/* Page Builder Form */}
       <form
         onSubmit={handleSubmit}
-        className="lg:col-span-7 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-5 h-fit"
+        className="lg:col-span-7 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-5 h-fit"
       >
-        <div className="flex items-center justify-between border-b border-[#D6DFEE] pb-3">
+        <div className="flex items-center justify-between border-b border-[#DDD5EE] pb-3">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#111827]">
+            <h2 className="font-serif text-2xl font-bold text-[#1A1030]">
               {editingId ? t('Edit Custom Page', 'कस्टम पृष्ठ संपादित करें') : t('Create New Page', 'नया पृष्ठ बनाएं')}
             </h2>
-            <p className="text-xs text-[#4B5563] mt-0.5">
+            <p className="text-xs text-[#52466B] mt-0.5">
               {t(
                 'Publish bilingual heritage pages with cover photos, rich sections, photo galleries, and embedded videos.',
                 'चित्र, वीडियो और हिंदी-अंग्रेज़ी अनुभागों के साथ नए पारिवारिक पृष्ठ प्रकाशित करें।',
@@ -265,7 +265,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-medium text-[#1D44B8] underline shrink-0"
+              className="text-xs font-medium text-[#240E4E] underline shrink-0"
             >
               {t('+ New Page', '+ नया पृष्ठ')}
             </button>
@@ -275,7 +275,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
         {/* Titles & Slug */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">
+            <label className="block text-xs font-medium text-[#52466B] mb-1">
               {t('Page Title (English) *', 'पृष्ठ शीर्षक (अंग्रेज़ी) *')}
             </label>
             <input
@@ -283,29 +283,29 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder={t('e.g. Parbatsar Reunion 2026', 'उदा. परबतसर पारिवारिक मिलन 2026')}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">
+            <label className="block text-xs font-medium text-[#52466B] mb-1">
               {t('Page Title (Hindi)', 'पृष्ठ शीर्षक (हिन्दी)')}
             </label>
             <input
               value={titleHi}
               onChange={(e) => setTitleHi(e.target.value)}
               placeholder={t('e.g. परबतसर पारिवारिक मिलन 2026', 'हिन्दी शीर्षक लिखें')}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">
+            <label className="block text-xs font-medium text-[#52466B] mb-1">
               {t('Page URL Slug *', 'पृष्ठ URL स्लग *')}
             </label>
-            <div className="flex items-center bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg overflow-hidden">
-              <span className="px-2.5 py-2 text-xs text-[#4B5563] bg-[#EEF2FA] border-r border-[#C9D4EA]">
+            <div className="flex items-center bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg overflow-hidden">
+              <span className="px-2.5 py-2 text-xs text-[#52466B] bg-[#EFEBF8] border-r border-[#CFC3E6]">
                 /page/
               </span>
               <input
@@ -321,13 +321,13 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">
+            <label className="block text-xs font-medium text-[#52466B] mb-1">
               {t('Navigation Section', 'मेनू विभाग')}
             </label>
             <select
               value={navGroup}
               onChange={(e) => setNavGroup(e.target.value as CustomPageNavGroup)}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             >
               <option value="custom">{t('Special Pages (Dedicated Column)', 'विशेष पृष्ठ (अलग विभाग)')}</option>
               <option value="lineage">{t('Lineage & Identity', 'वंशावली एवं पहचान')}</option>
@@ -342,37 +342,37 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
             value={kicker}
             onChange={(e) => setKicker(e.target.value)}
             placeholder={t('Section Label / Kicker (English)', 'उपक्षेत्र लेबल (अंग्रेज़ी)')}
-            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
           />
           <input
             value={kickerHi}
             onChange={(e) => setKickerHi(e.target.value)}
             placeholder={t('Section Label / Kicker (Hindi)', 'उपक्षेत्र लेबल (हिन्दी)')}
-            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
           />
           <input
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
             placeholder={t('Short Subtitle (English)', 'उपशीर्षक (अंग्रेज़ी)')}
-            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
           />
           <input
             value={subtitleHi}
             onChange={(e) => setSubtitleHi(e.target.value)}
             placeholder={t('Short Subtitle (Hindi)', 'उपशीर्षक (हिन्दी)')}
-            className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+            className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
           />
         </div>
 
         {/* Hero Image Upload or URL */}
-        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-3">
+        <div className="p-4 rounded-xl bg-[#F7F5FB] border border-[#DDD5EE] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1D44B8] inline-flex items-center gap-1.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#240E4E] inline-flex items-center gap-1.5">
               <ImageIcon className="w-3.5 h-3.5" />
               {t('Cover / Hero Image', 'मुख्य कवर चित्र')}
             </span>
             <div className="flex items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#C9D4EA] rounded-lg text-xs font-medium text-[#1D44B8] cursor-pointer hover:bg-[#EEF2FA]">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#CFC3E6] rounded-lg text-xs font-medium text-[#240E4E] cursor-pointer hover:bg-[#EFEBF8]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>
                   {uploadingKey === 'hero'
@@ -396,10 +396,10 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
             value={heroImageUrl}
             onChange={(e) => setHeroImageUrl(e.target.value)}
             placeholder={t('Paste image URL or upload from device above', 'चित्र URL पेस्ट करें या ऊपर से अपलोड करें')}
-            className="w-full px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+            className="w-full px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
           />
           {heroImageUrl && (
-            <div className="h-36 rounded-lg overflow-hidden border border-[#D6DFEE] bg-white">
+            <div className="h-36 rounded-lg overflow-hidden border border-[#DDD5EE] bg-white">
               <HeritageImage src={heroImageUrl} alt="Hero preview" className="w-full h-full object-cover" />
             </div>
           )}
@@ -408,32 +408,32 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
         {/* Lead Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">
+            <label className="block text-xs font-medium text-[#52466B] mb-1">
               {t('Main Introduction / Story (English)', 'मुख्य परिचय / लेख (अंग्रेज़ी)')}
             </label>
             <textarea
               rows={4}
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">
+            <label className="block text-xs font-medium text-[#52466B] mb-1">
               {t('Main Introduction / Story (Hindi)', 'मुख्य परिचय / लेख (हिन्दी)')}
             </label>
             <textarea
               rows={4}
               value={summaryHi}
               onChange={(e) => setSummaryHi(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             />
           </div>
         </div>
 
         {/* Embedded Video */}
-        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#1D44B8] inline-flex items-center gap-1.5">
+        <div className="p-4 rounded-xl bg-[#F7F5FB] border border-[#DDD5EE] space-y-3">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#240E4E] inline-flex items-center gap-1.5">
             <Film className="w-3.5 h-3.5" />
             {t('Featured Video (Optional)', 'विशेष वीडियो (वैकल्पिक)')}
           </span>
@@ -442,17 +442,17 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder={t('YouTube, Vimeo, Drive, or MP4 URL', 'YouTube, Vimeo या MP4 वीडियो लिंक')}
-              className="w-full px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
             />
             <input
               value={videoTitle}
               onChange={(e) => setVideoTitle(e.target.value)}
               placeholder={t('Video Caption / Heading', 'वीडियो शीर्षक')}
-              className="w-full px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
             />
           </div>
           {videoUrl.trim() && (
-            <div className="aspect-video rounded-lg overflow-hidden border border-[#D6DFEE] bg-[#111827]">
+            <div className="aspect-video rounded-lg overflow-hidden border border-[#DDD5EE] bg-[#1A1030]">
               <VideoPlayer url={videoUrl.trim()} title={videoTitle || 'Video Preview'} />
             </div>
           )}
@@ -461,13 +461,13 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
         {/* Dynamic Content Sections */}
         <div className="space-y-3 pt-1">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1D44B8]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#240E4E]">
               {t(`Content Sections (${sections.length}/15)`, `अतिरिक्त अनुभाग (${sections.length}/15)`)}
             </span>
             <button
               type="button"
               onClick={addSection}
-              className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EEF2FA] border border-[#C9D4EA] text-xs font-medium text-[#1D44B8] rounded-lg hover:bg-[#E2E9F7]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EFEBF8] border border-[#CFC3E6] text-xs font-medium text-[#240E4E] rounded-lg hover:bg-[#E6DFF5]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{t('Add Section Block', 'अनुभाग जोड़ें')}</span>
@@ -475,9 +475,9 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
           </div>
 
           {sections.map((sec, idx) => (
-            <div key={sec.id} className="p-4 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-2.5">
+            <div key={sec.id} className="p-4 rounded-xl bg-[#F7F5FB] border border-[#DDD5EE] space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#4B5563]">
+                <span className="text-xs font-semibold text-[#52466B]">
                   {t(`Section ${idx + 1}`, `अनुभाग ${idx + 1}`)}
                 </span>
                 <button
@@ -494,13 +494,13 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
                   value={sec.heading}
                   onChange={(e) => updateSection(idx, { heading: e.target.value })}
                   placeholder={t('Section Heading (English)', 'शीर्षक (अंग्रेज़ी)')}
-                  className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                 />
                 <input
                   value={sec.headingHi}
                   onChange={(e) => updateSection(idx, { headingHi: e.target.value })}
                   placeholder={t('Section Heading (Hindi)', 'शीर्षक (हिन्दी)')}
-                  className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -509,18 +509,18 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
                   value={sec.body}
                   onChange={(e) => updateSection(idx, { body: e.target.value })}
                   placeholder={t('Section Body (English)', 'विवरण (अंग्रेज़ी)')}
-                  className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                 />
                 <textarea
                   rows={3}
                   value={sec.bodyHi}
                   onChange={(e) => updateSection(idx, { bodyHi: e.target.value })}
                   placeholder={t('Section Body (Hindi)', 'विवरण (हिन्दी)')}
-                  className="px-3 py-2 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                  className="px-3 py-2 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-[#C9D4EA] rounded-lg text-xs text-[#1D44B8] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-[#CFC3E6] rounded-lg text-xs text-[#240E4E] cursor-pointer">
                   <Upload className="w-3 h-3" />
                   <span>
                     {uploadingKey === `sec_${idx}`
@@ -538,7 +538,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
                   value={sec.imageUrl || ''}
                   onChange={(e) => updateSection(idx, { imageUrl: e.target.value })}
                   placeholder={t('Or paste section image URL', 'या चित्र URL पेस्ट करें')}
-                  className="flex-1 min-w-[180px] px-2.5 py-1.5 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+                  className="flex-1 min-w-[180px] px-2.5 py-1.5 text-xs bg-white border border-[#CFC3E6] rounded-lg"
                 />
               </div>
             </div>
@@ -546,12 +546,12 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
         </div>
 
         {/* Attached Photo Gallery */}
-        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#D6DFEE] space-y-3">
+        <div className="p-4 rounded-xl bg-[#F7F5FB] border border-[#DDD5EE] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1D44B8]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#240E4E]">
               {t(`Page Photo Gallery (${galleryUrls.length}/8)`, `पृष्ठ चित्र गैलरी (${galleryUrls.length}/8)`)}
             </span>
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#C9D4EA] rounded-lg text-xs font-medium text-[#1D44B8] cursor-pointer hover:bg-[#EEF2FA]">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#CFC3E6] rounded-lg text-xs font-medium text-[#240E4E] cursor-pointer hover:bg-[#EFEBF8]">
               <Upload className="w-3.5 h-3.5" />
               <span>
                 {uploadingKey === 'gallery'
@@ -566,7 +566,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
               value={newGalleryUrl}
               onChange={(e) => setNewGalleryUrl(e.target.value)}
               placeholder={t('Or paste photo URL and click Add', 'या चित्र URL पेस्ट करके जोड़ें')}
-              className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#C9D4EA] rounded-lg"
+              className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#CFC3E6] rounded-lg"
             />
             <button
               type="button"
@@ -575,7 +575,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
                 setGalleryUrls((prev) => [...prev, newGalleryUrl.trim()]);
                 setNewGalleryUrl('');
               }}
-              className="px-3 py-1.5 bg-[#1D44B8] text-white text-xs rounded-lg"
+              className="px-3 py-1.5 bg-[#240E4E] text-[#FFE956] text-xs rounded-lg"
             >
               {t('Add', 'जोड़ें')}
             </button>
@@ -583,7 +583,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
           {galleryUrls.length > 0 && (
             <div className="grid grid-cols-4 gap-2">
               {galleryUrls.map((u, idx) => (
-                <div key={`gal_${idx}`} className="relative aspect-square rounded-lg overflow-hidden border border-[#C9D4EA] bg-white">
+                <div key={`gal_${idx}`} className="relative aspect-square rounded-lg overflow-hidden border border-[#CFC3E6] bg-white">
                   <HeritageImage src={u} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
                   <button
                     type="button"
@@ -602,36 +602,36 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
         {/* Publish Settings */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">{t('Status', 'स्थिति')}</label>
+            <label className="block text-xs font-medium text-[#52466B] mb-1">{t('Status', 'स्थिति')}</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as 'published' | 'draft')}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             >
               <option value="published">{t('Published (Live)', 'प्रकाशित (लाइव)')}</option>
               <option value="draft">{t('Draft (Admin Only)', 'ड्राफ्ट (केवल एडमिन)')}</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">{t('Visibility', 'दृश्यता')}</label>
+            <label className="block text-xs font-medium text-[#52466B] mb-1">{t('Visibility', 'दृश्यता')}</label>
             <select
               value={visibility}
               onChange={(e) => setVisibility(e.target.value as 'public' | 'family')}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             >
               <option value="public">{t('Public', 'सार्वजनिक')}</option>
               <option value="family">{t('Signed-In Family Only', 'केवल परिवार सदस्य')}</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#4B5563] mb-1">{t('Menu Order', 'क्रम संख्या')}</label>
+            <label className="block text-xs font-medium text-[#52466B] mb-1">{t('Menu Order', 'क्रम संख्या')}</label>
             <input
               type="number"
               min={1}
               max={1000}
               value={order}
               onChange={(e) => setOrder(Number(e.target.value) || 1)}
-              className="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#C9D4EA] rounded-lg"
+              className="w-full px-3 py-2 text-sm bg-[#F7F5FB] border border-[#CFC3E6] rounded-lg"
             />
           </div>
         </div>
@@ -653,7 +653,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
         <button
           type="submit"
           disabled={busy || uploadingKey !== null}
-          className="w-full inline-flex items-center justify-center gap-2 py-3 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70] disabled:opacity-60"
+          className="w-full inline-flex items-center justify-center gap-2 py-3 bg-[#240E4E] text-[#FFE956] text-sm font-medium rounded-lg hover:bg-[#35176E] disabled:opacity-60"
         >
           <FilePlus2 className="w-4 h-4" />
           <span>
@@ -663,17 +663,17 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
       </form>
 
       {/* Existing Custom Pages List */}
-      <div className="lg:col-span-5 bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-4 h-fit">
-        <h2 className="font-serif text-2xl font-bold text-[#111827]">
+      <div className="lg:col-span-5 bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-4 h-fit">
+        <h2 className="font-serif text-2xl font-bold text-[#1A1030]">
           {t(`Created Pages (${customPages.length})`, `निर्मित पृष्ठ (${customPages.length})`)}
         </h2>
         {customPages.length === 0 ? (
-          <div className="p-8 rounded-xl bg-[#F8FAFC] border border-dashed border-[#C9D4EA] text-center space-y-2">
-            <FilePlus2 className="w-8 h-8 text-[#B8921D] mx-auto" strokeWidth={1.5} />
-            <p className="text-sm font-medium text-[#111827]">
+          <div className="p-8 rounded-xl bg-[#F7F5FB] border border-dashed border-[#CFC3E6] text-center space-y-2">
+            <FilePlus2 className="w-8 h-8 text-[#8A6D00] mx-auto" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-[#1A1030]">
               {t('No custom pages created yet', 'अभी तक कोई नया पृष्ठ नहीं बनाया गया है')}
             </p>
-            <p className="text-xs text-[#4B5563] leading-relaxed">
+            <p className="text-xs text-[#52466B] leading-relaxed">
               {t(
                 'Use the Page Builder on the left to add new pages such as Kuldevi Temple, Reunion Chronicles, News Cuttings, or Elder Interviews.',
                 'बाईं ओर दिए गए पेज बिल्डर से कुलदेवी मंदिर, पारिवारिक मिलन, समाचार संग्रह या विशेष जीवनी के नए पृष्ठ बनाएं।',
@@ -681,23 +681,23 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-[#D6DFEE]">
+          <div className="divide-y divide-[#DDD5EE]">
             {customPages.map((p) => (
               <div key={p.id} className="py-4 space-y-2">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-sm text-[#111827] truncate">
+                    <p className="font-semibold text-sm text-[#1A1030] truncate">
                       {t(p.title, p.titleHi)}
                     </p>
-                    <p className="text-xs text-[#4B5563] font-mono truncate">/page/{p.slug}</p>
-                    <p className="text-[11px] text-[#B8921D] mt-0.5 uppercase tracking-wider font-semibold">
+                    <p className="text-xs text-[#52466B] font-mono truncate">/page/{p.slug}</p>
+                    <p className="text-[11px] text-[#8A6D00] mt-0.5 uppercase tracking-wider font-semibold">
                       {p.status} · {p.visibility} · {p.showInNav ? t('In Menu', 'मेनू में') : t('Direct Link', 'केवल लिंक')}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <Link
                       to={`/page/${p.slug}`}
-                      className="p-1.5 rounded border border-[#C9D4EA] text-[#173F30] hover:bg-[#EEF2FA]"
+                      className="p-1.5 rounded border border-[#CFC3E6] text-[#173F30] hover:bg-[#EFEBF8]"
                       title={t('Open Page', 'पृष्ठ देखें')}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -705,7 +705,7 @@ export function AdminPagesManager({ initialEditPageId, onStatus }: AdminPagesMan
                     <button
                       type="button"
                       onClick={() => loadPageForEdit(p)}
-                      className="p-1.5 rounded border border-[#C9D4EA] hover:bg-[#EEF2FA]"
+                      className="p-1.5 rounded border border-[#CFC3E6] hover:bg-[#EFEBF8]"
                       title={t('Edit Page', 'संपादित करें')}
                     >
                       <Edit3 className="w-3.5 h-3.5" />

@@ -27,23 +27,23 @@ export function PageHeader({
   const { t } = useArchive();
 
   return (
-    <section className="relative border-b border-[#D6DFEE] bg-gradient-to-b from-[#EEF2FA] to-[#F8FAFC]">
+    <section className="relative border-b border-[#DDD5EE] bg-gradient-to-b from-[#EFEBF8] to-[#F7F5FB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs tracking-[0.16em] uppercase text-[#1D44B8] font-semibold mb-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs tracking-[0.16em] uppercase text-[#240E4E] font-semibold mb-3">
               <span>{t(kickerEn, kickerHi)}</span>
               {isDemo && (
                 <>
-                  <span aria-hidden="true" className="text-[#B8921D]">·</span>
-                  <span className="text-[#B8921D]">
+                  <span aria-hidden="true" className="text-[#8A6D00]">·</span>
+                  <span className="text-[#8A6D00]">
                     {t('DEMO DATA · Editable Placeholder', 'नमूना डेटा · संपादन योग्य प्रारूप')}
                   </span>
                 </>
               )}
               {isVerified && (
                 <>
-                  <span aria-hidden="true" className="text-[#B8921D]">·</span>
+                  <span aria-hidden="true" className="text-[#8A6D00]">·</span>
                   <span className="text-[#143B2E]">
                     {t('Verified Record', 'सत्यापित अभिलेख')}
                   </span>
@@ -51,12 +51,12 @@ export function PageHeader({
               )}
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] font-semibold text-[#111827] tracking-tight leading-[1.08]">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] font-semibold text-[#1A1030] tracking-tight leading-[1.08]">
               {t(titleEn, titleHi)}
             </h1>
 
             {(subtitleEn || subtitleHi) && (
-              <p className="mt-4 text-base md:text-lg text-[#4B5563] leading-relaxed max-w-2xl">
+              <p className="mt-4 text-base md:text-lg text-[#52466B] leading-relaxed max-w-2xl">
                 {t(subtitleEn || subtitleHi || '', subtitleHi || subtitleEn || '')}
               </p>
             )}

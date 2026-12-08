@@ -92,7 +92,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'fullName', 'fullNameHi', 'gender', 'generation', 'branchId',
           'fatherId', 'fatherName', 'motherId', 'motherName', 'spouseId', 'spouseName',
-          'childrenNames', 'birthYear', 'deathYear', 'isLiving', 'isMinor',
+          'childrenNames', 'birthYear', 'birthDate', 'marriageAnniversary', 'deathYear', 'isLiving', 'isMinor',
           'education', 'profession', 'city', 'state', 'country', 'nativeVillage',
           'bio', 'bioHi', 'photoUrl', 'visibility', 'status', 'isVerified',
           'isDemoData', 'createdBy', 'createdAt', 'updatedAt'
@@ -110,6 +110,8 @@ service cloud.firestore {
         && (!('spouseName' in data) || (data.spouseName is string && data.spouseName.size() <= 140))
         && (!('childrenNames' in data) || (data.childrenNames is list && data.childrenNames.size() <= 20 && (data.childrenNames.size() == 0 || data.childrenNames[0] is string)))
         && (!('birthYear' in data) || (data.birthYear is string && data.birthYear.size() <= 16))
+        && (!('birthDate' in data) || (data.birthDate is string && data.birthDate.size() <= 32))
+        && (!('marriageAnniversary' in data) || (data.marriageAnniversary is string && data.marriageAnniversary.size() <= 32))
         && (!('deathYear' in data) || (data.deathYear is string && data.deathYear.size() <= 16))
         && data.isLiving is bool
         && data.isMinor is bool
@@ -343,7 +345,7 @@ service cloud.firestore {
           (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
             'fullName', 'fullNameHi', 'gender', 'generation', 'branchId',
             'fatherId', 'fatherName', 'motherId', 'motherName', 'spouseId', 'spouseName',
-            'childrenNames', 'birthYear', 'deathYear', 'isLiving', 'isMinor',
+            'childrenNames', 'birthYear', 'birthDate', 'marriageAnniversary', 'deathYear', 'isLiving', 'isMinor',
             'education', 'profession', 'city', 'state', 'country', 'nativeVillage',
             'bio', 'bioHi', 'photoUrl', 'visibility', 'status', 'isVerified',
             'isDemoData', 'updatedAt'
@@ -351,7 +353,7 @@ service cloud.firestore {
           (existing().createdBy == request.auth.uid && existing().status == 'pending' && incoming().status == 'pending' && incoming().isVerified == false && incoming().diff(existing()).affectedKeys().hasOnly([
             'fullName', 'fullNameHi', 'gender', 'generation', 'branchId',
             'fatherId', 'fatherName', 'motherId', 'motherName', 'spouseId', 'spouseName',
-            'childrenNames', 'birthYear', 'deathYear', 'isLiving', 'isMinor',
+            'childrenNames', 'birthYear', 'birthDate', 'marriageAnniversary', 'deathYear', 'isLiving', 'isMinor',
             'education', 'profession', 'city', 'state', 'country', 'nativeVillage',
             'bio', 'bioHi', 'photoUrl', 'visibility', 'updatedAt'
           ]))

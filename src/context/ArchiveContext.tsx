@@ -81,6 +81,10 @@ interface ArchiveContextValue {
     member: Omit<FamilyMember, 'createdAt' | 'updatedAt' | 'createdBy'>,
     privateContact?: Partial<MemberPrivateContact>,
   ) => Promise<void>;
+  updateMemberCelebrations: (
+    memberId: string,
+    dates: { birthDate?: string; marriageAnniversary?: string; syncSpouse?: boolean },
+  ) => Promise<void>;
   approveMember: (memberId: string, verified: boolean) => Promise<void>;
   deleteMember: (memberId: string) => Promise<void>;
   getMemberPrivateContact: (memberId: string) => Promise<MemberPrivateContact | null>;
@@ -121,6 +125,16 @@ function sanitizeId(raw: string): string {
 
 function clampStr(value: string | undefined, max: number): string {
   return (value ?? '').trim().slice(0, max);
+}
+
+const LEGACY_PORTRAIT_URLS = new Set<string>([
+  '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png',
+  '/assets/aistudio/Mr._Jay_Narayan_Kerapa_4e69d3be.png',
+  '/assets/aistudio/Bhanwar_Mehra_445d938d.jpg',
+]);
+
+function isLegacyPortraitUrl(url?: string): boolean {
+  return Boolean(url && LEGACY_PORTRAIT_URLS.has(url));
 }
 
 export function ArchiveProvider({ children }: { children: React.ReactNode }) {
@@ -469,7 +483,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       return Boolean(
         dm.photoUrl &&
           existingMemberMap.has(dm.id) &&
-          (!existingPhoto || existingPhoto === '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png'),
+          (!existingPhoto || isLegacyPortraitUrl(existingPhoto)),
       );
     }).length;
     const needsNareshUpdate = liveMembers.some(
@@ -491,7 +505,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
             (x) =>
               !x.isDemoData &&
               (!existingMediaMap.has(x.id) ||
-                existingMediaMap.get(x.id)?.url === '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png'),
+                isLegacyPortraitUrl(existingMediaMap.get(x.id)?.url)),
           ).length
         : 0;
     const needsGen1LateUpdate = liveMembers.some(
@@ -538,7 +552,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
           photoUrl: m.photoUrl || def.photoUrl,
         };
       }
-      if (def?.photoUrl && !m.photoUrl) {
+      if (def?.photoUrl && (!m.photoUrl || isLegacyPortraitUrl(m.photoUrl))) {
         return {
           ...m,
           photoUrl: def.photoUrl,
@@ -588,14 +602,22 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
   }, [liveHeritage]);
   const media = useMemo(() => {
     const verifiedSeedMedia = DEMO_MEDIA.filter((dm) => !dm.isDemoData);
+    const seedById = new Map(DEMO_MEDIA.map((dm) => [dm.id, dm]));
+    const normalizedLiveMedia = liveMedia.map((item) => {
+      const def = seedById.get(item.id);
+      if (def && isLegacyPortraitUrl(item.url)) {
+        return { ...item, url: def.url };
+      }
+      return item;
+    });
     if (!usingDemoFallback) {
-      const liveIds = new Set(liveMedia.map((x) => x.id));
+      const liveIds = new Set(normalizedLiveMedia.map((x) => x.id));
       const missingVerified = verifiedSeedMedia.filter((dm) => !liveIds.has(dm.id));
-      return missingVerified.length > 0 ? [...liveMedia, ...missingVerified] : liveMedia;
+      return missingVerified.length > 0 ? [...normalizedLiveMedia, ...missingVerified] : normalizedLiveMedia;
     }
-    if (liveMedia.length === 0) return DEMO_MEDIA;
-    const liveIds = new Set(liveMedia.map((x) => x.id));
-    return [...liveMedia, ...DEMO_MEDIA.filter((dm) => !liveIds.has(dm.id))];
+    if (normalizedLiveMedia.length === 0) return DEMO_MEDIA;
+    const liveIds = new Set(normalizedLiveMedia.map((x) => x.id));
+    return [...normalizedLiveMedia, ...DEMO_MEDIA.filter((dm) => !liveIds.has(dm.id))];
   }, [liveMedia, usingDemoFallback]);
 
   const events = useMemo(() => {
@@ -704,7 +726,15 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       if (member.childrenNames && member.childrenNames.length > 0) {
         payload.childrenNames = member.childrenNames.slice(0, 20).map((c) => clampStr(c, 120));
       }
-      if (member.birthYear) payload.birthYear = clampStr(member.birthYear, 16);
+      const cleanBirthDate = clampStr(member.birthDate, 32);
+      const cleanAnniversary = clampStr(member.marriageAnniversary, 32);
+      const derivedBirthYear =
+        clampStr(member.birthYear, 16) ||
+        (cleanBirthDate.match(/^(\d{4})/)?.[1] ?? '');
+
+      if (derivedBirthYear) payload.birthYear = derivedBirthYear;
+      if (cleanBirthDate || existingSnap.exists()) payload.birthDate = cleanBirthDate;
+      if (cleanAnniversary || existingSnap.exists()) payload.marriageAnniversary = cleanAnniversary;
       if (member.deathYear) payload.deathYear = clampStr(member.deathYear, 16);
       if (member.education) payload.education = clampStr(member.education, 200);
       if (member.profession) payload.profession = clampStr(member.profession, 200);
@@ -749,6 +779,68 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       }
     },
     [user, isAdmin],
+  );
+
+  const updateMemberCelebrations = useCallback(
+    async (
+      memberId: string,
+      dates: { birthDate?: string; marriageAnniversary?: string; syncSpouse?: boolean },
+    ) => {
+      if (!user || !isAdmin) throw new Error('Admin privileges required');
+      const id = sanitizeId(memberId);
+      const target = members.find((m) => m.id === id);
+      if (!target) throw new Error('Member not found');
+
+      const cleanBirthDate = clampStr(dates.birthDate, 32);
+      const cleanAnniversary = clampStr(dates.marriageAnniversary, 32);
+      const derivedBirthYear =
+        target.birthYear || (cleanBirthDate.match(/^(\d{4})/)?.[1] ?? undefined);
+
+      const ref = doc(db, 'members', id);
+      const existingSnap = await getDoc(ref);
+      try {
+        if (existingSnap.exists()) {
+          await updateDoc(ref, {
+            birthDate: cleanBirthDate,
+            marriageAnniversary: cleanAnniversary,
+            ...(derivedBirthYear ? { birthYear: clampStr(derivedBirthYear, 16) } : {}),
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          await saveMember({
+            ...target,
+            birthYear: derivedBirthYear,
+            birthDate: cleanBirthDate || undefined,
+            marriageAnniversary: cleanAnniversary || undefined,
+            status: 'approved',
+          });
+        }
+
+        if (dates.syncSpouse && target.spouseId && cleanAnniversary) {
+          const spouseId = sanitizeId(target.spouseId);
+          const spouseMember = members.find((m) => m.id === spouseId);
+          if (spouseMember) {
+            const spouseRef = doc(db, 'members', spouseId);
+            const spouseSnap = await getDoc(spouseRef);
+            if (spouseSnap.exists()) {
+              await updateDoc(spouseRef, {
+                marriageAnniversary: cleanAnniversary,
+                updatedAt: serverTimestamp(),
+              });
+            } else {
+              await saveMember({
+                ...spouseMember,
+                marriageAnniversary: cleanAnniversary,
+                status: 'approved',
+              });
+            }
+          }
+        }
+      } catch (error) {
+        handleFirestoreError(error, OperationType.UPDATE, `members/${id}`);
+      }
+    },
+    [user, isAdmin, members, saveMember],
   );
 
   const approveMember = useCallback(async (memberId: string, verified: boolean) => {
@@ -1190,8 +1282,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
               existing.childrenNames.some((c) => c.includes('Name Pending'))),
         );
         const needsPhotoUpdate = Boolean(
-          member.photoUrl &&
-            (!existing.photoUrl || existing.photoUrl === '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png'),
+          member.photoUrl && (!existing.photoUrl || isLegacyPortraitUrl(existing.photoUrl)),
         );
         const needsBirjiSpouseLink = Boolean(
           member.id === 'kerapa_nunda_ram' && existing.spouseId !== 'kerapa_birji_devi',
@@ -1218,10 +1309,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     const existingMediaMap = new Map(liveMedia.map((x) => [x.id, x]));
     for (const item of DEMO_MEDIA) {
       const existingMedia = existingMediaMap.get(item.id);
-      if (
-        !item.isDemoData &&
-        (!existingMedia || existingMedia.url === '/assets/aistudio/Mr._Jay_Narayan_Kerapa_44435407.png')
-      ) {
+      if (!item.isDemoData && (!existingMedia || isLegacyPortraitUrl(existingMedia.url))) {
         await saveMediaItem(item);
         addedCount += 1;
       }
@@ -1275,6 +1363,8 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       'motherName',
       'spouseName',
       'birthYear',
+      'birthDate',
+      'marriageAnniversary',
       'deathYear',
       'isLiving',
       'city',
@@ -1299,6 +1389,8 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
         m.motherName,
         m.spouseName,
         m.birthYear,
+        m.birthDate,
+        m.marriageAnniversary,
         m.deathYear,
         m.isLiving,
         m.city,
@@ -1386,6 +1478,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     saveBranch,
     deleteBranch,
     saveMember,
+    updateMemberCelebrations,
     approveMember,
     deleteMember,
     getMemberPrivateContact,

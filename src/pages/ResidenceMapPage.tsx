@@ -108,8 +108,8 @@ export function ResidenceMapPage() {
       />
 
       <div className="max-w-7xl mx-auto px-6 py-10 space-y-8">
-        <div className="bg-white border border-[#D6DFEE] rounded-xl p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D6DFEE] pb-4">
+        <div className="bg-white border border-[#DDD5EE] rounded-xl p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDD5EE] pb-4">
             <div className="flex items-center gap-2 text-sm text-[#1B4332] font-medium">
               <ShieldCheck className="w-4 h-4" />
               <span>
@@ -120,7 +120,7 @@ export function ResidenceMapPage() {
               </span>
             </div>
 
-            <div className="inline-flex p-1 bg-[#EEF2FA] rounded-lg">
+            <div className="inline-flex p-1 bg-[#EFEBF8] border border-[#DDD5EE] rounded-lg">
               {([
                 ['rajasthan', t('Rajasthan', 'राजस्थान')],
                 ['india', t('India', 'भारत')],
@@ -133,8 +133,10 @@ export function ResidenceMapPage() {
                     setRegionTab(key);
                     setSelectedCity('all');
                   }}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                    regionTab === key ? 'bg-white text-[#1D44B8] shadow-xs' : 'text-[#4B5563]'
+                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                    regionTab === key
+                      ? 'bg-[#240E4E] text-[#FFE956] shadow-xs'
+                      : 'text-[#52466B] hover:text-[#240E4E] hover:bg-[#FFF9D6]/70'
                   }`}
                 >
                   {label}
@@ -145,32 +147,32 @@ export function ResidenceMapPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Stylized Archival SVG Map */}
-            <div className="lg:col-span-7 relative aspect-[16/10] bg-[#EEF2FA] border border-[#C9D4EA] rounded-xl overflow-hidden rajasthani-lattice">
+            <div className="lg:col-span-7 relative aspect-[16/10] bg-[#EFEBF8] border border-[#CFC3E6] rounded-xl overflow-hidden rajasthani-lattice">
               <svg viewBox="0 0 100 62" className="w-full h-full">
                 {/* Decorative map meridian lines */}
-                <line x1="0" y1="20" x2="100" y2="20" stroke="#C9D4EA" strokeWidth="0.2" strokeDasharray="1 1" />
-                <line x1="0" y1="42" x2="100" y2="42" stroke="#C9D4EA" strokeWidth="0.2" strokeDasharray="1 1" />
-                <line x1="33" y1="0" x2="33" y2="62" stroke="#C9D4EA" strokeWidth="0.2" strokeDasharray="1 1" />
-                <line x1="66" y1="0" x2="66" y2="62" stroke="#C9D4EA" strokeWidth="0.2" strokeDasharray="1 1" />
+                <line x1="0" y1="20" x2="100" y2="20" stroke="#CFC3E6" strokeWidth="0.2" strokeDasharray="1 1" />
+                <line x1="0" y1="42" x2="100" y2="42" stroke="#CFC3E6" strokeWidth="0.2" strokeDasharray="1 1" />
+                <line x1="33" y1="0" x2="33" y2="62" stroke="#CFC3E6" strokeWidth="0.2" strokeDasharray="1 1" />
+                <line x1="66" y1="0" x2="66" y2="62" stroke="#CFC3E6" strokeWidth="0.2" strokeDasharray="1 1" />
 
                 {regionTab === 'rajasthan' && (
                   <path
                     d="M 18 28 L 38 14 L 58 18 L 78 34 L 74 52 L 50 58 L 30 52 L 16 40 Z"
-                    fill="#F8FAFC"
-                    stroke="#B8921D"
+                    fill="#F7F5FB"
+                    stroke="#8A6D00"
                     strokeWidth="0.45"
                   />
                 )}
                 {regionTab === 'india' && (
                   <path
                     d="M 38 8 L 52 14 L 58 26 L 76 30 L 72 48 L 54 58 L 42 58 L 28 46 L 22 32 L 32 22 Z"
-                    fill="#F8FAFC"
-                    stroke="#B8921D"
+                    fill="#F7F5FB"
+                    stroke="#8A6D00"
                     strokeWidth="0.45"
                   />
                 )}
                 {regionTab === 'global' && (
-                  <g fill="#F8FAFC" stroke="#C9D4EA" strokeWidth="0.35">
+                  <g fill="#F7F5FB" stroke="#CFC3E6" strokeWidth="0.35">
                     <ellipse cx="22" cy="28" rx="13" ry="11" />
                     <ellipse cx="48" cy="24" rx="10" ry="9" />
                     <ellipse cx="66" cy="30" rx="16" ry="14" />
@@ -198,14 +200,14 @@ export function ResidenceMapPage() {
                       className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold tabular-nums border transition-transform group-hover:scale-110 ${
                         pin.count > 0
                           ? active
-                            ? 'bg-[#1D44B8] text-white border-white shadow-md'
-                            : 'bg-[#1B4332] text-white border-[#F8FAFC] shadow-sm'
-                          : 'bg-white/90 text-[#78716C] border-[#C9D4EA]'
+                            ? 'bg-[#FFE956] text-[#240E4E] border-[#240E4E] shadow-md'
+                            : 'bg-[#240E4E] text-[#FFE956] border-[#FFE956] shadow-sm'
+                          : 'bg-white/90 text-[#78716C] border-[#CFC3E6]'
                       }`}
                     >
                       {pin.count}
                     </span>
-                    <span className="mt-1 px-1.5 py-0.5 bg-[#F8FAFC]/95 border border-[#D6DFEE] rounded text-[11px] font-medium text-[#111827] whitespace-nowrap shadow-xs">
+                    <span className="mt-1 px-1.5 py-0.5 bg-[#F7F5FB]/95 border border-[#DDD5EE] rounded text-[11px] font-medium text-[#1A1030] whitespace-nowrap shadow-xs">
                       {pin.label}
                     </span>
                   </button>
@@ -216,21 +218,21 @@ export function ResidenceMapPage() {
             {/* City Summary List */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-2xl font-semibold text-[#111827]">
+                <h2 className="font-serif text-2xl font-semibold text-[#1A1030]">
                   {t('Shared Cities & Countries', 'साझा किए गए शहर एवं देश')}
                 </h2>
                 {selectedCity !== 'all' && (
                   <button
                     type="button"
                     onClick={() => setSelectedCity('all')}
-                    className="text-xs font-medium text-[#1D44B8] hover:underline"
+                    className="text-xs font-medium text-[#240E4E] hover:underline"
                   >
                     {t('Show All Cities', 'सभी दिखाएं')}
                   </button>
                 )}
               </div>
 
-              <div className="divide-y divide-[#D6DFEE] border border-[#D6DFEE] rounded-xl bg-[#F8FAFC]/50 max-h-[340px] overflow-y-auto">
+              <div className="divide-y divide-[#DDD5EE] border border-[#DDD5EE] rounded-xl bg-[#F7F5FB]/50 max-h-[340px] overflow-y-auto">
                 {cityGroups.map((group) => (
                   <button
                     key={group.city}
@@ -238,15 +240,15 @@ export function ResidenceMapPage() {
                     onClick={() => setSelectedCity(group.city)}
                     className={`w-full px-4 py-3 flex items-center justify-between text-left transition-colors ${
                       selectedCity.toLowerCase() === group.city.toLowerCase()
-                        ? 'bg-[#1D44B8]/10'
-                        : 'hover:bg-[#EEF2FA]'
+                        ? 'bg-[#240E4E]/10'
+                        : 'hover:bg-[#EFEBF8]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <MapPin className="w-4 h-4 text-[#1D44B8] shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#240E4E] shrink-0" />
                       <div>
-                        <p className="text-sm font-medium text-[#111827]">{group.city}</p>
-                        <p className="text-xs text-[#4B5563]">
+                        <p className="text-sm font-medium text-[#1A1030]">{group.city}</p>
+                        <p className="text-xs text-[#52466B]">
                           {[group.state, group.country].filter(Boolean).join(', ')}
                         </p>
                       </div>
@@ -264,8 +266,8 @@ export function ResidenceMapPage() {
         {/* Filtered Location Members */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-[#B8921D]" />
-            <h2 className="font-serif text-2xl font-semibold text-[#111827]">
+            <Globe className="w-5 h-5 text-[#8A6D00]" />
+            <h2 className="font-serif text-2xl font-semibold text-[#1A1030]">
               {selectedCity === 'all'
                 ? t('All Shared Family Locations', 'सभी साझा किए गए निवास')
                 : t(`Members in ${selectedCity}`, `${selectedCity} में निवासरत सदस्य`)}
@@ -277,15 +279,15 @@ export function ResidenceMapPage() {
               <Link
                 key={m.id}
                 to={`/members/${m.id}`}
-                className="bg-white border border-[#D6DFEE] rounded-xl p-4 hover:border-[#B8921D] transition-colors"
+                className="bg-white border border-[#DDD5EE] rounded-xl p-4 hover:border-[#8A6D00] transition-colors"
               >
-                <p className="text-xs text-[#1D44B8] font-medium">
+                <p className="text-xs text-[#240E4E] font-medium">
                   {m.city || m.nativeVillage}, {m.country || 'India'}
                 </p>
-                <p className="font-serif text-lg font-semibold text-[#111827] mt-0.5">
+                <p className="font-serif text-lg font-semibold text-[#1A1030] mt-0.5">
                   {t(m.fullName, m.fullNameHi)}
                 </p>
-                <p className="text-xs text-[#4B5563] mt-1">
+                <p className="text-xs text-[#52466B] mt-1">
                   {t(`Generation ${m.generation}`, `पीढ़ी ${m.generation}`)}
                   {m.profession ? ` · ${m.profession}` : ''}
                 </p>

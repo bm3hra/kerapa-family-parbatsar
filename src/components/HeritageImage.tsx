@@ -19,13 +19,13 @@ export function HeritageImage({
   if (!src || failed) {
     return (
       <div
-        className={`bg-gradient-to-br from-[#EEF2FA] via-[#E1E9F8] to-[#D6DFEE] flex flex-col items-center justify-center p-6 text-center text-[#1D44B8] ${className}`}
+        className={`bg-gradient-to-br from-[#EFEBF8] via-[#E6DFF5] to-[#DDD5EE] flex flex-col items-center justify-center p-6 text-center text-[#240E4E] ${className}`}
         role="img"
         aria-label={alt}
       >
         <Landmark className="w-8 h-8 opacity-65 mb-2" strokeWidth={1.5} />
         {fallbackTitle && (
-          <span className="font-serif text-base font-semibold tracking-wide text-[#0D1E70] line-clamp-2">
+          <span className="font-serif text-base font-semibold tracking-wide text-[#240E4E] line-clamp-2">
             {fallbackTitle}
           </span>
         )}

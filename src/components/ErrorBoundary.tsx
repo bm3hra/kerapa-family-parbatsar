@@ -24,15 +24,15 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F8FAFC] text-[#111827] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white border border-[#D6DFEE] rounded-xl p-8 text-center shadow-sm">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#1D44B8] font-semibold mb-3">
+        <div className="min-h-screen bg-[#F7F5FB] text-[#1A1030] flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-white border border-[#DDD5EE] rounded-xl p-8 text-center shadow-sm">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#240E4E] font-semibold mb-3">
               Kerapa Family Archive · Notice
             </p>
-            <h1 className="font-serif text-3xl text-[#111827] mb-3">
+            <h1 className="font-serif text-3xl text-[#1A1030] mb-3">
               Unable to complete this archival request
             </h1>
-            <p className="text-sm text-[#4B5563] leading-relaxed mb-6 break-words">
+            <p className="text-sm text-[#52466B] leading-relaxed mb-6 break-words">
               {this.state.message}
             </p>
             <button
@@ -41,7 +41,7 @@ export class ErrorBoundary extends React.Component<
                 this.setState({ hasError: false, message: '' });
                 window.location.assign('/');
               }}
-              className="px-5 py-2.5 bg-[#1D44B8] text-white text-sm font-medium rounded-lg hover:bg-[#0D1E70] transition-colors"
+              className="btn-royal btn-royal-sm"
             >
               Return to Home Archive
             </button>

@@ -5,10 +5,10 @@ export const HERITAGE_ASSETS = {
   CELEBRATION_COURTYARD: '/src/assets/images/courtyard_diya_gathering_1795059393591.jpg',
   FAMILY_CREST: '/assets/aistudio/Kerapa_Family_Heritage_Crest_c63b765d.png',
   NUNDA_RAM_PORTRAIT: '/assets/aistudio/Shri_Nunda_Ram_ji_-_Neta_Ji_edfe58b7.jpeg',
-  JAI_NARAYAN_PORTRAIT: '/assets/aistudio/Mr._Jay_Narayan_Kerapa_4e69d3be.png',
+  JAI_NARAYAN_PORTRAIT: '/assets/aistudio/JNK_e861f539.png',
   DHARAM_NARAYAN_PORTRAIT: '/assets/aistudio/Dharam_Narayan_Kerapa_27a92da1.jpeg',
   MANGI_DEVI_PORTRAIT: '/assets/aistudio/MRs._Mangi_Devi_Mehra_5f3b01a1.png',
   SUNDER_LAL_MEHRA_PORTRAIT: '/assets/aistudio/Sunder-Lal_Ji_Mehra__Manpura_d4de3575.png',
-  BHANWAR_MEHRA_PORTRAIT: '/assets/aistudio/Bhanwar_Mehra_445d938d.jpg',
+  BHANWAR_MEHRA_PORTRAIT: '/assets/aistudio/Bright_Clear_Portrait_with_Red_Tilak_306318ab.png',
   SHIVANI_MEHRA_PORTRAIT: '/assets/aistudio/Mrs._Shivani_Mehra__jaipur_0085601e.jpg',
 } as const;

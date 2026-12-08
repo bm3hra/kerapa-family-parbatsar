@@ -5,38 +5,39 @@
   --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Royal Blue & Sovereign Gold Palette */
-  --color-royal-blue-deep: #0D1E70;
-  --color-royal-blue: #1D44B8;
-  --color-royal-blue-bright: #4169E1;
-  --color-royal-blue-soft: #839DEB;
-  --color-royal-gold-deep: #B8921D;
-  --color-royal-gold: #E1B941;
-  --color-royal-gold-light: #EBD183;
+  /* Obsidian Purple & Sunburst Yellow Palette */
+  --color-obsidian-deep: #160733;
+  --color-obsidian: #240E4E;
+  --color-obsidian-mid: #35176E;
+  --color-obsidian-soft: #B9A3E3;
+  --color-sunburst-deep: #8A6D00;
+  --color-sunburst-border: #D4B516;
+  --color-sunburst: #FFE956;
+  --color-sunburst-soft: #FFF5B0;
 
-  /* Neutral Archival Surfaces */
-  --color-royal-ivory: #F8FAFC;
-  --color-royal-sandstone: #EEF2FA;
-  --color-royal-border: #D6DFEE;
+  /* Neutral Archival Surfaces Harmonized with Obsidian & Sunburst */
+  --color-royal-ivory: #F7F5FB;
+  --color-royal-sandstone: #EFEBF8;
+  --color-royal-border: #DDD5EE;
   --color-royal-green: #143B2E;
-  --color-royal-ink: #111827;
-  --color-royal-muted: #4B5563;
+  --color-royal-ink: #1A1030;
+  --color-royal-muted: #52466B;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #F8FAFC;
-    color: #111827;
+    background-color: #F7F5FB;
+    color: #1A1030;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #F8FAFC;
-    color: #111827;
+    background-color: #F7F5FB;
+    color: #1A1030;
   }
 
   h1, h2, h3, .font-heritage {
@@ -49,7 +50,7 @@
   }
 
   button, a, select, input, textarea {
-    outline-color: #4169E1;
+    outline-color: #240E4E;
   }
 
   .tabular-nums {
@@ -58,28 +59,29 @@
 }
 
 @layer components {
-  /* Tactile International-Standard Royal Blue & Sovereign Gold Button System */
+  /* Tactile Obsidian Purple & Sunburst Yellow Button System */
   .btn-royal {
-    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold tracking-[0.01em] text-white whitespace-nowrap shrink-0 cursor-pointer select-none;
-    background: linear-gradient(180deg, #4169E1 0%, #1D44B8 100%);
-    border: 1px solid #163596;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 8px rgba(13, 30, 112, 0.2);
-    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, filter 150ms ease;
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold tracking-[0.01em] text-[#FFE956] whitespace-nowrap shrink-0 cursor-pointer select-none;
+    background: linear-gradient(180deg, #35176E 0%, #240E4E 100%);
+    border: 1px solid #160733;
+    box-shadow: inset 0 1px 0 rgba(255, 233, 86, 0.24), 0 3px 10px rgba(36, 14, 78, 0.28);
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, border-color 150ms ease, filter 150ms ease;
   }
 
   .btn-royal:hover {
-    background: linear-gradient(180deg, #3259D4 0%, #163596 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 18px rgba(29, 68, 184, 0.3);
+    background: linear-gradient(180deg, #432088 0%, #240E4E 100%);
+    border-color: #FFE956;
+    box-shadow: inset 0 1px 0 rgba(255, 233, 86, 0.35), 0 6px 18px rgba(36, 14, 78, 0.36);
     transform: translateY(-1px);
   }
 
   .btn-royal:active {
     transform: translateY(0);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
   }
 
   .btn-royal:focus-visible {
-    @apply outline-none ring-2 ring-[#E1B941] ring-offset-2 ring-offset-[#F8FAFC];
+    @apply outline-none ring-2 ring-[#FFE956] ring-offset-2 ring-offset-[#F7F5FB];
   }
 
   .btn-royal:disabled {
@@ -87,16 +89,16 @@
   }
 
   .btn-royal-secondary {
-    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold tracking-[0.01em] text-[#1D44B8] bg-white whitespace-nowrap shrink-0 cursor-pointer select-none;
-    border: 1px solid #C9D4EA;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(13, 30, 112, 0.06);
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold tracking-[0.01em] text-[#240E4E] bg-white whitespace-nowrap shrink-0 cursor-pointer select-none;
+    border: 1px solid #CFC3E6;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(36, 14, 78, 0.08);
     transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease, color 150ms ease;
   }
 
   .btn-royal-secondary:hover {
-    @apply bg-[#EEF2FA] text-[#0D1E70];
-    border-color: #4169E1;
-    box-shadow: 0 4px 12px rgba(29, 68, 184, 0.12);
+    @apply bg-[#FFF9D6] text-[#240E4E];
+    border-color: #240E4E;
+    box-shadow: 0 4px 12px rgba(36, 14, 78, 0.14);
     transform: translateY(-1px);
   }
 
@@ -105,20 +107,20 @@
   }
 
   .btn-royal-secondary:focus-visible {
-    @apply outline-none ring-2 ring-[#4169E1] ring-offset-2 ring-offset-[#F8FAFC];
+    @apply outline-none ring-2 ring-[#240E4E] ring-offset-2 ring-offset-[#F7F5FB];
   }
 
   .btn-royal-gold {
-    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold tracking-[0.01em] text-[#0D1E70] whitespace-nowrap shrink-0 cursor-pointer select-none;
-    background: linear-gradient(180deg, #EBD183 0%, #E1B941 100%);
-    border: 1px solid #B8921D;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 8px rgba(13, 30, 112, 0.25);
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-sm font-bold tracking-[0.01em] text-[#240E4E] whitespace-nowrap shrink-0 cursor-pointer select-none;
+    background: linear-gradient(180deg, #FFF180 0%, #FFE956 100%);
+    border: 1px solid #D4B516;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 10px rgba(22, 7, 51, 0.3);
     transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, filter 150ms ease;
   }
 
   .btn-royal-gold:hover {
-    filter: brightness(1.04);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 18px rgba(13, 30, 112, 0.32);
+    background: linear-gradient(180deg, #FFF499 0%, #F7DC34 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 6px 18px rgba(22, 7, 51, 0.38);
     transform: translateY(-1px);
   }
 
@@ -127,7 +129,7 @@
   }
 
   .btn-royal-gold:focus-visible {
-    @apply outline-none ring-2 ring-[#EBD183] ring-offset-2 ring-offset-[#0D1E70];
+    @apply outline-none ring-2 ring-[#FFE956] ring-offset-2 ring-offset-[#240E4E];
   }
 
   .btn-royal-emerald {
@@ -148,11 +150,11 @@
   }
 
   .btn-royal-ghost {
-    @apply inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg text-sm font-semibold text-[#1D44B8] whitespace-nowrap shrink-0 cursor-pointer select-none transition-colors duration-150;
+    @apply inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg text-sm font-semibold text-[#240E4E] whitespace-nowrap shrink-0 cursor-pointer select-none transition-colors duration-150;
   }
 
   .btn-royal-ghost:hover {
-    @apply bg-[#4169E1]/10 text-[#0D1E70];
+    @apply bg-[#FFE956]/40 text-[#240E4E];
   }
 
   .btn-royal-sm {
@@ -161,26 +163,26 @@
 
   /* Museum Editorial Card Surface */
   .archive-card {
-    @apply bg-white border border-[#D6DFEE] rounded-2xl;
-    box-shadow: 0 1px 2px rgba(13, 30, 112, 0.04);
+    @apply bg-white border border-[#DDD5EE] rounded-2xl;
+    box-shadow: 0 1px 2px rgba(36, 14, 78, 0.04);
   }
 
   .archive-card-interactive {
-    @apply bg-white border border-[#D6DFEE] rounded-2xl;
-    box-shadow: 0 1px 2px rgba(13, 30, 112, 0.04);
+    @apply bg-white border border-[#DDD5EE] rounded-2xl;
+    box-shadow: 0 1px 2px rgba(36, 14, 78, 0.04);
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
   }
 
   .archive-card-interactive:hover {
-    border-color: #B8921D;
-    box-shadow: 0 12px 28px -8px rgba(29, 68, 184, 0.14), 0 2px 6px rgba(13, 30, 112, 0.05);
+    border-color: #240E4E;
+    box-shadow: 0 12px 28px -8px rgba(36, 14, 78, 0.18), 0 2px 6px rgba(36, 14, 78, 0.06);
     transform: translateY(-2px);
   }
 }
 
-/* Subtle architectural lattice using Royal Blue & Gold tones */
+/* Subtle architectural lattice using Obsidian Purple tones */
 .rajasthani-lattice {
-  background-image: radial-gradient(circle at 1px 1px, rgba(65, 105, 225, 0.16) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(36, 14, 78, 0.14) 1px, transparent 0);
   background-size: 20px 20px;
 }
 
